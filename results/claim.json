@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "human": {
+      "episodes": 2214,
+      "repos": 210
+    },
+    "operator": {
+      "episodes": 2211,
+      "repos": 210
+    },
+    "third_party": {
+      "episodes": 3,
+      "repos": 1
+    },
+    "unattended": {
+      "episodes": 3453,
+      "repos": 255
+    }
+  },
+  "counts_run_start": {
+    "human": {
+      "episodes": 5267,
+      "repos": 302
+    },
+    "operator": {
+      "episodes": 5170,
+      "repos": 297
+    },
+    "third_party": {
+      "episodes": 97,
+      "repos": 10
+    },
+    "unattended": {
+      "episodes": 13836,
+      "repos": 524
+    }
+  },
+  "headline": "Unattended vs human-triggered runs; the thin human class is described only, with no accuracy claim",
+  "headline_task": "unattended_vs_human",
+  "minimums": {
+    "episodes": 150,
+    "repos": 25
+  },
+  "op_vs_tp_ci_low": null,
+  "tier": "C"
+}

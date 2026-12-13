@@ -1,0 +1,24 @@
+[
+  {
+    "group": "all",
+    "n_active": 1063,
+    "n_workflows": 4018,
+    "share_explicit_write": 0.9579,
+    "share_has_cron": 0.4345,
+    "share_hosted_runner": 0.9853,
+    "share_outsider_triggerable": 0.5316,
+    "share_perms_unspecified": 0.0102,
+    "share_uses_secrets": 0.9873
+  },
+  {
+    "group": "claude_code",
+    "n_active": 1061,
+    "n_workflows": 4015,
+    "share_explicit_write": 0.9582,
+    "share_has_cron": 0.4341,
+    "share_hosted_runner": 0.9856,
+    "share_outsider_triggerable": 0.532,
+    "share_perms_unspecified": 0.0102,
+    "share_uses_secrets": 0.9875
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "by_class": {
+    "automation": 6798,
+    "operator": 15503,
+    "third_party": 1783,
+    "unattended": 33099
+  },
+  "by_event": {
+    "issue_comment": 274,
+    "issues": 644,
+    "pull_request": 11215,
+    "pull_request_review": 27,
+    "pull_request_review_comment": 25,
+    "pull_request_target": 41,
+    "push": 4018,
+    "release": 3,
+    "repository_dispatch": 57,
+    "schedule": 33099,
+    "workflow_dispatch": 5060,
+    "workflow_run": 2720
+  },
+  "by_product": {
+    "claude_code": 57082,
+    "codex": 30,
+    "opencode": 71
+  },
+  "by_role": {
+    "COLLABORATOR": 1235,
+    "CONTRIBUTOR": 1668,
+    "MEMBER": 958,
+    "NONE": 115,
+    "OWNER": 8250,
+    "none": 44957
+  },
+  "capture_latency_s_median": 3516.0,
+  "exclusions": [
+    {
+      "exclusion_reason": "bot_trigger",
+      "n_episodes": 3446,
+      "n_repos": 109
+    },
+    {
+      "exclusion_reason": "role_unknown",
+      "n_episodes": 30,
+      "n_repos": 3
+    }
+  ],
+  "headline": {
+    "human": {
+      "episodes": 2214,
+      "repos": 210
+    },
+    "operator": {
+      "episodes": 2211,
+      "repos": 210
+    },
+    "third_party": {
+      "episodes": 3,
+      "repos": 1
+    },
+    "unattended": {
+      "episodes": 3453,
+      "repos": 255
+    }
+  },
+  "lag_run_start_to_action_s_median": {
+    "claude_code": {
+      "automation": 55.0,
+      "operator": 48.0,
+      "third_party": 47.0,
+      "unattended": 125.0
+    },
+    "opencode": {
+      "unattended": 132.0
+    }
+  },
+  "link_rate": 0.217512,
+  "n_actions": 24684,
+  "n_agents": 897,
+  "n_episodes": 57183,
+  "n_repos": 766,
+  "n_venue_events": 215391,
+  "runstart": {
+    "human": {
+      "episodes": 5267,
+      "repos": 302
+    },
+    "operator": {
+      "episodes": 5170,
+      "repos": 297
+    },
+    "third_party": {
+      "episodes": 97,
+      "repos": 10
+    },
+    "unattended": {
+      "episodes": 13836,
+      "repos": 524
+    }
+  }
+}

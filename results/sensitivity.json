@@ -1,0 +1,102 @@
+{
+  "basis_switch": {
+    "operator_vs_third_party": {
+      "n_episodes": 2214,
+      "n_repos": 210,
+      "status": "insufficient"
+    },
+    "three_way": {
+      "n_episodes": 5667,
+      "n_repos": 401,
+      "status": "insufficient"
+    }
+  },
+  "contributor": {
+    "operator_vs_third_party": {
+      "classes": [
+        "operator",
+        "third_party"
+      ],
+      "rows": {
+        "gap_threshold": {
+          "brier": 1.092314,
+          "chance": 0.5,
+          "ci": [
+            0.50402,
+            0.660464
+          ],
+          "macro_f1": 0.398481,
+          "n_episodes": 2459,
+          "n_repos": 229,
+          "point": 0.583522,
+          "recall": {
+            "operator": 0.421076,
+            "third_party": 0.745968
+          }
+        },
+        "hgb_T": {
+          "brier": 0.24023,
+          "chance": 0.5,
+          "ci": [
+            0.489111,
+            0.567522
+          ],
+          "macro_f1": 0.520065,
+          "n_episodes": 2459,
+          "n_repos": 229,
+          "point": 0.518801,
+          "recall": {
+            "operator": 0.948892,
+            "third_party": 0.08871
+          }
+        }
+      },
+      "status": "ok"
+    },
+    "three_way": {
+      "classes": [
+        "operator",
+        "third_party",
+        "unattended"
+      ],
+      "rows": {
+        "gap_threshold": {
+          "brier": 0.320365,
+          "chance": 0.333333,
+          "ci": [
+            0.54714,
+            0.602227
+          ],
+          "macro_f1": 0.564216,
+          "n_episodes": 5912,
+          "n_repos": 418,
+          "point": 0.576522,
+          "recall": {
+            "operator": 0.810945,
+            "third_party": 0.0,
+            "unattended": 0.918621
+          }
+        },
+        "hgb_T": {
+          "brier": 0.235257,
+          "chance": 0.333333,
+          "ci": [
+            0.578578,
+            0.635707
+          ],
+          "macro_f1": 0.606476,
+          "n_episodes": 5912,
+          "n_repos": 418,
+          "point": 0.607257,
+          "recall": {
+            "operator": 0.836273,
+            "third_party": 0.056452,
+            "unattended": 0.929047
+          }
+        }
+      },
+      "status": "ok"
+    }
+  },
+  "platform_log_upper_bound": "metrics.json: run_start"
+}

@@ -1,0 +1,10 @@
+{
+  "claude_code": {
+    "n_episodes": 5617,
+    "status": "insufficient"
+  },
+  "opencode": {
+    "n_episodes": 50,
+    "status": "insufficient"
+  }
+}
