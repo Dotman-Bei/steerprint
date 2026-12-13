@@ -11,6 +11,9 @@ from steerprint.store import save_parse, save_probe
 from steerprint.timeutil import now_iso
 from steerprint.workflow_parse import parse_workflow
 
+# Hits from a "cron" discovery term go first: scheduled (unattended) workflows are the scarcest class.
+CRON_FIRST = "CASE WHEN query LIKE '%cron%' THEN 0 ELSE 1 END"
+
 
 def workflow_basename(path: str) -> str:
     """The workflow file name, URL-quoted, as the runs endpoint expects it."""
@@ -20,7 +23,9 @@ def workflow_basename(path: str) -> str:
 def parse_pending(client: GitHubClient, conn: sqlite3.Connection, limit: int) -> int:
     """Fetch and parse up to `limit` unparsed workflow files. Returns the number processed."""
     rows = conn.execute(
-        "SELECT repo, path FROM workflows WHERE parsed = 0 ORDER BY discovered_at, repo, path LIMIT ?", (limit,)
+        "SELECT repo, path FROM workflows WHERE parsed = 0 "
+        f"ORDER BY {CRON_FIRST}, discovered_at, repo, path LIMIT ?",
+        (limit,),
     ).fetchall()
     for row in rows:
         res = client.get(f"/repos/{row['repo']}/contents/{quote(row['path'])}")
@@ -36,7 +41,7 @@ def probe_pending(client: GitHubClient, conn: sqlite3.Connection, limit: int, wi
     """One call per agent workflow: count successful runs since window_start. Returns the number probed."""
     rows = conn.execute(
         "SELECT repo, path FROM workflows WHERE parsed = 1 AND product IS NOT NULL AND probed_at IS NULL "
-        "ORDER BY discovered_at, repo, path LIMIT ?",
+        f"ORDER BY {CRON_FIRST}, discovered_at, repo, path LIMIT ?",
         (limit,),
     ).fetchall()
     for row in rows:

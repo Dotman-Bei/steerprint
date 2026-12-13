@@ -4,9 +4,9 @@ terms = [
     "claude-code-action issues opened",
     "claude-code-action issue_comment",
     "claude-code-action cron",
+    "opencode cron",
     "codex-action",
     "run-gemini-cli",
-    "opencode cron",
     "opencode github",
     "claude-code-action",
 ]

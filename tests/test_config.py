@@ -39,5 +39,7 @@ def test_discovery_config_file():
     data = tomllib.loads(Path("config/discovery.toml").read_text(encoding="utf-8"))
     assert data["terms"][0] == "claude-code-action issues opened"
     assert len(data["terms"]) == 8
+    cron = data["terms"].index("claude-code-action cron")
+    assert data["terms"][cron + 1] == "opencode cron"
     assert len(data["shards"]) == 7
     assert data["max_pages"] == 10
