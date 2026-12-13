@@ -1,0 +1,690 @@
+{
+  "project": "steerprint",
+  "spec": "docs/superpowers/specs/2026-12-13-steerprint-design.md",
+  "subsystems": [
+    "collector",
+    "ops"
+  ],
+  "tasks": [
+    {
+      "id": "collector:1",
+      "subsystem": "collector",
+      "title": "Project scaffold and constants",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [
+          "pyproject.toml",
+          ".gitignore",
+          "uv.lock",
+          "src/steerprint/__init__.py",
+          "src/steerprint/config.py",
+          "config/discovery.toml"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_config.py"
+        ]
+      },
+      "provides": [
+        "steerprint.config (all spec 9.2 constants)",
+        "steerprint.config path helpers: home(), raw_db_path(), private_dir(), release_dir(), results_dir(), discovery_config_path()",
+        "config/discovery.toml (terms, shards, max_pages)"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "uv run pytest tests/test_config.py",
+        "expect": "4 passed"
+      },
+      "commit": "feat(collector): scaffold package, constants and discovery config",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:2",
+      "subsystem": "collector",
+      "title": "Time helpers and the command dispatcher",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:1"
+      ],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [
+          "src/steerprint/timeutil.py",
+          "src/steerprint/cli.py",
+          "src/steerprint/commands/__init__.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_timeutil_cli.py"
+        ]
+      },
+      "provides": [
+        "steerprint.timeutil: parse_ts(s: str) -> float, fmt_ts(x: float) -> str, norm_ts(s: str | None) -> str | None, now_iso() -> str",
+        "steerprint.cli.main(argv: list[str] | None = None) -> int (dispatches to steerprint.commands.<name> modules exposing add_arguments(parser) and run(args) -> int)"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "uv run pytest tests/test_timeutil_cli.py",
+        "expect": "5 passed"
+      },
+      "commit": "feat(collector): time helpers and command dispatcher",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:3",
+      "subsystem": "collector",
+      "title": "Read-only GitHub client",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:1"
+      ],
+      "effort": "medium",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/steerprint/github.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_github.py"
+        ]
+      },
+      "provides": [
+        "steerprint.github.GitHubClient(token, *, transport=None, sleep=time.sleep, clock=time.time, search_min_interval=6.5, max_retries=5)",
+        "GitHubClient.get(path, params=None) -> tuple[Any, httpx.Headers] | None",
+        "GitHubClient.get_all(path, params=None, *, item_key=None, max_pages=10) -> tuple[list[Any], bool]",
+        "GitHubClient.calls: int",
+        "steerprint.github.token_from_gh() -> str",
+        "steerprint.github.is_allowed(url: str) -> bool"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "uv run pytest tests/test_github.py",
+        "expect": "13 passed"
+      },
+      "commit": "feat(collector): read-only allowlisted GitHub client",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:4",
+      "subsystem": "collector",
+      "title": "SQLite raw store",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:1"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "src/steerprint/store.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_store.py"
+        ]
+      },
+      "provides": [
+        "steerprint.store.connect(path) -> sqlite3.Connection",
+        "store.upsert_workflow_hit(conn, repo, path, owner_type, query, discovered_at) -> bool",
+        "store.save_parse(conn, repo, path, parsed: dict | None) -> None",
+        "store.save_probe(conn, repo, path, success_runs, probed_at) -> None",
+        "store.upsert_runs(conn, rows) -> int",
+        "store.upsert_threads(conn, rows) -> None",
+        "store.upsert_comments(conn, rows) -> None",
+        "store.upsert_commits(conn, rows) -> None",
+        "store.mark_repo_fetch(conn, repo, owner_type, fetched_until, venue_truncated, commits_truncated) -> None",
+        "store.set_workflow_fetched(conn, repo, path, fetched_until, last_run_at) -> None",
+        "store.get_meta(conn, key) -> str | None",
+        "store.set_meta(conn, key, value) -> None",
+        "store schema: tables workflows, repos, runs, threads, comments, commits, search_progress, meta"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "uv run pytest tests/test_store.py",
+        "expect": "8 passed"
+      },
+      "commit": "feat(collector): private SQLite raw store",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:5",
+      "subsystem": "collector",
+      "title": "Workflow parsing and agent detection",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:1"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "src/steerprint/workflow_parse.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_workflow_parse.py"
+        ]
+      },
+      "provides": [
+        "steerprint.workflow_parse.parse_workflow(text: str) -> WorkflowInfo | None",
+        "steerprint.workflow_parse.WorkflowInfo.as_store_dict() -> dict[str, Any]"
+      ],
+      "requires": [
+        "steerprint.config (all spec 9.2 constants)"
+      ],
+      "gate": {
+        "run": "uv run pytest tests/test_workflow_parse.py",
+        "expect": "8 passed"
+      },
+      "commit": "feat(collector): workflow parsing, agent detection and census flags",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:6",
+      "subsystem": "collector",
+      "title": "Sharded code-search discovery",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:3",
+        "collector:4"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "src/steerprint/discover.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_discover.py"
+        ]
+      },
+      "provides": [
+        "steerprint.discover.DiscoveryConfig(terms: tuple[str, ...], shards: tuple[str, ...], max_pages: int)",
+        "steerprint.discover.load_discovery_config(path: Path) -> DiscoveryConfig",
+        "steerprint.discover.discover_step(client, conn, cfg, pages: int, now: str) -> int",
+        "steerprint.discover.discovery_exhausted(conn, cfg) -> bool"
+      ],
+      "requires": [
+        "steerprint.github.GitHubClient(token, *, transport=None, sleep=time.sleep, clock=time.time, search_min_interval=6.5, max_retries=5)",
+        "GitHubClient.get(path, params=None) -> tuple[Any, httpx.Headers] | None",
+        "steerprint.store.connect(path) -> sqlite3.Connection",
+        "store.upsert_workflow_hit(conn, repo, path, owner_type, query, discovered_at) -> bool"
+      ],
+      "gate": {
+        "run": "uv run pytest tests/test_discover.py",
+        "expect": "4 passed"
+      },
+      "commit": "feat(collector): sharded resumable code-search discovery",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:7",
+      "subsystem": "collector",
+      "title": "Workflow content parse queue and activity probe",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:2",
+        "collector:3",
+        "collector:4",
+        "collector:5"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "src/steerprint/probe.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_probe.py"
+        ]
+      },
+      "provides": [
+        "steerprint.probe.workflow_basename(path: str) -> str",
+        "steerprint.probe.parse_pending(client, conn, limit: int) -> int",
+        "steerprint.probe.probe_pending(client, conn, limit: int, window_start: str) -> int"
+      ],
+      "requires": [
+        "steerprint.timeutil: parse_ts(s: str) -> float, fmt_ts(x: float) -> str, norm_ts(s: str | None) -> str | None, now_iso() -> str",
+        "GitHubClient.get(path, params=None) -> tuple[Any, httpx.Headers] | None",
+        "store.save_parse(conn, repo, path, parsed: dict | None) -> None",
+        "store.save_probe(conn, repo, path, success_runs, probed_at) -> None",
+        "steerprint.workflow_parse.parse_workflow(text: str) -> WorkflowInfo | None",
+        "steerprint.workflow_parse.WorkflowInfo.as_store_dict() -> dict[str, Any]"
+      ],
+      "gate": {
+        "run": "uv run pytest tests/test_probe.py",
+        "expect": "2 passed"
+      },
+      "commit": "feat(collector): workflow parse queue and activity probe",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:8",
+      "subsystem": "collector",
+      "title": "Deep fetch of runs and repo venue",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:2",
+        "collector:3",
+        "collector:4",
+        "collector:7"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "src/steerprint/fetch.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_fetch.py"
+        ]
+      },
+      "provides": [
+        "steerprint.fetch.run_row(item: dict, repo: str, path: str, collected_at: str) -> dict | None",
+        "steerprint.fetch.fetch_runs(client, conn, repo, path, since: str, now: str) -> int",
+        "steerprint.fetch.fetch_venue(client, conn, repo, owner_type, since: str, now: str) -> None",
+        "steerprint.fetch.venue_since(fetched_until: str | None) -> str",
+        "steerprint.fetch.fetch_pending(client, conn, limit: int, now: str) -> int"
+      ],
+      "requires": [
+        "steerprint.config (all spec 9.2 constants)",
+        "steerprint.timeutil: parse_ts(s: str) -> float, fmt_ts(x: float) -> str, norm_ts(s: str | None) -> str | None, now_iso() -> str",
+        "GitHubClient.get_all(path, params=None, *, item_key=None, max_pages=10) -> tuple[list[Any], bool]",
+        "store.upsert_runs(conn, rows) -> int",
+        "store.upsert_threads(conn, rows) -> None",
+        "store.upsert_comments(conn, rows) -> None",
+        "store.upsert_commits(conn, rows) -> None",
+        "store.mark_repo_fetch(conn, repo, owner_type, fetched_until, venue_truncated, commits_truncated) -> None",
+        "store.set_workflow_fetched(conn, repo, path, fetched_until, last_run_at) -> None",
+        "steerprint.probe.workflow_basename(path: str) -> str"
+      ],
+      "gate": {
+        "run": "uv run pytest tests/test_fetch.py",
+        "expect": "5 passed"
+      },
+      "commit": "feat(collector): deep fetch of runs and repo venue",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:9",
+      "subsystem": "collector",
+      "title": "Role lookup and steering labels",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:1"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "src/steerprint/label.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_label.py"
+        ]
+      },
+      "provides": [
+        "steerprint.label.AuthoredObject(login: str, created_at: float, author_association: str | None, number: int | None)",
+        "steerprint.label.is_bot(login: str | None, user_type: str | None) -> bool",
+        "steerprint.label.role_lookup(triggering_login: str | None, run_created_at: float, objects: list[AuthoredObject]) -> tuple[str | None, str, int | None]",
+        "steerprint.label.steering_for(event: str, role: str | None, triggering_login: str | None, triggering_type: str | None) -> tuple[str, bool, str | None]",
+        "steerprint.label.steering_confidence(steering_mode: str, event: str, role_basis: str) -> float",
+        "steerprint.label.actor_type_for(steering_mode: str) -> int | None"
+      ],
+      "requires": [
+        "steerprint.config (all spec 9.2 constants)"
+      ],
+      "gate": {
+        "run": "uv run pytest tests/test_label.py",
+        "expect": "7 passed"
+      },
+      "commit": "feat(collector): role lookup and steering labels",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:10",
+      "subsystem": "collector",
+      "title": "Output linkage",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:1"
+      ],
+      "effort": "xhigh",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/steerprint/link.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_link.py"
+        ]
+      },
+      "provides": [
+        "steerprint.link.BotObject(kind: str, ref: str, number: int | None, login: str, created_at: float, updated_at: float | None)",
+        "steerprint.link.Output(kind: str, ref: str, number: int | None, login: str, created_at: float, updated_at: float | None, action_at: float)",
+        "steerprint.link.RunWindow(run_id: int, agent: tuple[str, str], start: float, end: float)",
+        "steerprint.link.make_window(run_id: int, agent: tuple[str, str], run_started_at: float | None, run_created_at: float, run_updated_at: float | None) -> RunWindow",
+        "steerprint.link.BotIndex(objects: list[BotObject]).in_window(start: float, end: float) -> list[BotObject]",
+        "steerprint.link.action_time(obj: BotObject, window_end: float) -> float",
+        "steerprint.link.choose_agent_login(windows: list[RunWindow], index: BotIndex) -> str | None",
+        "steerprint.link.link_run(window: RunWindow, login: str | None, index: BotIndex, trigger_thread: int | None, cut: float = math.inf) -> tuple[list[Output], Output | None]",
+        "steerprint.link.is_ambiguous(first: Output, run_id: int, windows: list[RunWindow]) -> bool"
+      ],
+      "requires": [
+        "steerprint.config (all spec 9.2 constants)"
+      ],
+      "gate": {
+        "run": "uv run pytest tests/test_link.py",
+        "expect": "7 passed"
+      },
+      "commit": "feat(collector): output linkage with placeholder-edit action time",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:11",
+      "subsystem": "collector",
+      "title": "Episode builder and evaluation-set flags",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:2",
+        "collector:4",
+        "collector:9",
+        "collector:10"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/steerprint/episodes.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_episodes.py"
+        ]
+      },
+      "provides": [
+        "steerprint.episodes.Episode (dataclass; fields listed in Task 11)",
+        "steerprint.episodes.build_episodes(conn: sqlite3.Connection, cutoff: str | None = None) -> list[Episode]",
+        "steerprint.episodes.in_headline(ep: Episode) -> bool",
+        "steerprint.episodes.in_runstart(ep: Episode) -> bool",
+        "steerprint.episodes.action_time_for(ep: Episode, basis: str) -> float | None"
+      ],
+      "requires": [
+        "steerprint.config (all spec 9.2 constants)",
+        "steerprint.timeutil: parse_ts(s: str) -> float, fmt_ts(x: float) -> str, norm_ts(s: str | None) -> str | None, now_iso() -> str",
+        "steerprint.store.connect(path) -> sqlite3.Connection",
+        "store.upsert_workflow_hit(conn, repo, path, owner_type, query, discovered_at) -> bool",
+        "store.save_parse(conn, repo, path, parsed: dict | None) -> None",
+        "store.upsert_runs(conn, rows) -> int",
+        "store.upsert_threads(conn, rows) -> None",
+        "store.upsert_comments(conn, rows) -> None",
+        "store.upsert_commits(conn, rows) -> None",
+        "store.mark_repo_fetch(conn, repo, owner_type, fetched_until, venue_truncated, commits_truncated) -> None",
+        "store.get_meta(conn, key) -> str | None",
+        "store.set_meta(conn, key, value) -> None",
+        "steerprint.label.AuthoredObject(login: str, created_at: float, author_association: str | None, number: int | None)",
+        "steerprint.label.is_bot(login: str | None, user_type: str | None) -> bool",
+        "steerprint.label.role_lookup(triggering_login: str | None, run_created_at: float, objects: list[AuthoredObject]) -> tuple[str | None, str, int | None]",
+        "steerprint.label.steering_for(event: str, role: str | None, triggering_login: str | None, triggering_type: str | None) -> tuple[str, bool, str | None]",
+        "steerprint.label.steering_confidence(steering_mode: str, event: str, role_basis: str) -> float",
+        "steerprint.link.BotObject(kind: str, ref: str, number: int | None, login: str, created_at: float, updated_at: float | None)",
+        "steerprint.link.Output(kind: str, ref: str, number: int | None, login: str, created_at: float, updated_at: float | None, action_at: float)",
+        "steerprint.link.make_window(run_id: int, agent: tuple[str, str], run_started_at: float | None, run_created_at: float, run_updated_at: float | None) -> RunWindow",
+        "steerprint.link.BotIndex(objects: list[BotObject]).in_window(start: float, end: float) -> list[BotObject]",
+        "steerprint.link.choose_agent_login(windows: list[RunWindow], index: BotIndex) -> str | None",
+        "steerprint.link.link_run(window: RunWindow, login: str | None, index: BotIndex, trigger_thread: int | None, cut: float = math.inf) -> tuple[list[Output], Output | None]",
+        "steerprint.link.is_ambiguous(first: Output, run_id: int, windows: list[RunWindow]) -> bool"
+      ],
+      "gate": {
+        "run": "uv run pytest tests/test_episodes.py",
+        "expect": "4 passed"
+      },
+      "commit": "feat(collector): episode builder with labels, linkage and evaluation flags",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:12",
+      "subsystem": "collector",
+      "title": "Pseudonymisation salt and the init-salt command",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:1",
+        "collector:2"
+      ],
+      "effort": "medium",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "src/steerprint/salt.py",
+          "src/steerprint/commands/init_salt.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_salt.py"
+        ]
+      },
+      "provides": [
+        "steerprint.salt.salt_path() -> Path",
+        "steerprint.salt.init_salt(path: Path) -> Path",
+        "steerprint.salt.salt_present(path: Path) -> bool",
+        "steerprint.salt.load_salt(path: Path) -> bytes",
+        "command: steerprint init-salt"
+      ],
+      "requires": [
+        "steerprint.config path helpers: home(), raw_db_path(), private_dir(), release_dir(), results_dir(), discovery_config_path()",
+        "steerprint.cli.main(argv: list[str] | None = None) -> int (dispatches to steerprint.commands.<name> modules exposing add_arguments(parser) and run(args) -> int)"
+      ],
+      "gate": {
+        "run": "uv run pytest tests/test_salt.py",
+        "expect": "4 passed"
+      },
+      "commit": "feat(collector): pseudonymisation salt and init-salt command",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:13",
+      "subsystem": "collector",
+      "title": "Collection cycle, live loop, collect and status commands",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:6",
+        "collector:7",
+        "collector:8",
+        "collector:12"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "src/steerprint/collect.py",
+          "src/steerprint/commands/collect.py",
+          "src/steerprint/commands/status.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_collect.py"
+        ]
+      },
+      "provides": [
+        "steerprint.collect.repoll(client, conn, now: float, max_calls: int) -> int",
+        "steerprint.collect.run_cycle(client, conn, cfg, now_fn) -> dict[str, int]",
+        "steerprint.collect.loop(client, conn, cfg, *, clock=time.time, sleep=time.sleep, max_cycles: int | None = None) -> int",
+        "steerprint.collect.status_lines(conn, salt_ok: bool, now: float) -> tuple[list[str], bool]",
+        "command: steerprint collect [--once|--loop]",
+        "command: steerprint status [--require-running]"
+      ],
+      "requires": [
+        "steerprint.config (all spec 9.2 constants)",
+        "steerprint.config path helpers: home(), raw_db_path(), private_dir(), release_dir(), results_dir(), discovery_config_path()",
+        "steerprint.timeutil: parse_ts(s: str) -> float, fmt_ts(x: float) -> str, norm_ts(s: str | None) -> str | None, now_iso() -> str",
+        "steerprint.github.GitHubClient(token, *, transport=None, sleep=time.sleep, clock=time.time, search_min_interval=6.5, max_retries=5)",
+        "GitHubClient.calls: int",
+        "steerprint.github.token_from_gh() -> str",
+        "steerprint.store.connect(path) -> sqlite3.Connection",
+        "store.get_meta(conn, key) -> str | None",
+        "store.set_meta(conn, key, value) -> None",
+        "steerprint.discover.DiscoveryConfig(terms: tuple[str, ...], shards: tuple[str, ...], max_pages: int)",
+        "steerprint.discover.load_discovery_config(path: Path) -> DiscoveryConfig",
+        "steerprint.discover.discover_step(client, conn, cfg, pages: int, now: str) -> int",
+        "steerprint.probe.parse_pending(client, conn, limit: int) -> int",
+        "steerprint.probe.probe_pending(client, conn, limit: int, window_start: str) -> int",
+        "steerprint.fetch.fetch_runs(client, conn, repo, path, since: str, now: str) -> int",
+        "steerprint.fetch.fetch_venue(client, conn, repo, owner_type, since: str, now: str) -> None",
+        "steerprint.fetch.venue_since(fetched_until: str | None) -> str",
+        "steerprint.fetch.fetch_pending(client, conn, limit: int, now: str) -> int",
+        "steerprint.salt.salt_path() -> Path",
+        "steerprint.salt.salt_present(path: Path) -> bool"
+      ],
+      "gate": {
+        "run": "uv run pytest tests/test_collect.py",
+        "expect": "3 passed"
+      },
+      "commit": "feat(collector): collection cycle, live loop, collect and status commands",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "collector:14",
+      "subsystem": "collector",
+      "title": "Early counts check",
+      "plan": "docs/superpowers/plans/2026-12-13-collector.md",
+      "depends_on": [
+        "collector:11"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "src/steerprint/early_check.py",
+          "src/steerprint/commands/early_check.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_early_check.py"
+        ]
+      },
+      "provides": [
+        "steerprint.early_check.capped(episodes: list[Episode], cap: int) -> list[Episode]",
+        "steerprint.early_check.class_counts(episodes: list[Episode], basis: str, cap: int = 50) -> dict[str, dict[str, int]]",
+        "steerprint.early_check.tier_from_counts(counts: dict, min_repos: int, min_episodes: int) -> str",
+        "steerprint.early_check.median_lag(episodes: list[Episode]) -> dict[str, dict[str, float]]",
+        "steerprint.early_check.early_check(conn, now: str) -> dict[str, Any]",
+        "steerprint.early_check.summary_lines(report: dict) -> list[str]",
+        "command: steerprint early-check [--out PATH]"
+      ],
+      "requires": [
+        "steerprint.config (all spec 9.2 constants)",
+        "steerprint.config path helpers: home(), raw_db_path(), private_dir(), release_dir(), results_dir(), discovery_config_path()",
+        "steerprint.timeutil: parse_ts(s: str) -> float, fmt_ts(x: float) -> str, norm_ts(s: str | None) -> str | None, now_iso() -> str",
+        "steerprint.store.connect(path) -> sqlite3.Connection",
+        "steerprint.episodes.Episode (dataclass; fields listed in Task 11)",
+        "steerprint.episodes.build_episodes(conn: sqlite3.Connection, cutoff: str | None = None) -> list[Episode]",
+        "steerprint.episodes.in_headline(ep: Episode) -> bool",
+        "steerprint.episodes.in_runstart(ep: Episode) -> bool",
+        "steerprint.link.Output(kind: str, ref: str, number: int | None, login: str, created_at: float, updated_at: float | None, action_at: float)"
+      ],
+      "gate": {
+        "run": "uv run pytest tests/test_early_check.py",
+        "expect": "5 passed"
+      },
+      "commit": "feat(collector): early counts check with lag medians for both bases",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "ops:1",
+      "subsystem": "ops",
+      "title": "Start live collection (human gate, about 21:00)",
+      "plan": "docs/superpowers/plans/2026-12-13-ops.md",
+      "depends_on": [
+        "collector:12",
+        "collector:13"
+      ],
+      "effort": "low",
+      "model_tier": "top",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": []
+      },
+      "provides": [
+        "ops: live collector running with salt present (data/raw/steerprint.sqlite, data/private/salt.txt)"
+      ],
+      "requires": [
+        "command: steerprint init-salt",
+        "command: steerprint collect [--once|--loop]",
+        "command: steerprint status [--require-running]"
+      ],
+      "gate": {
+        "run": "uv run steerprint status --require-running",
+        "expect": "exit code 0, with the lines `collector: running` and `salt: present`"
+      },
+      "commit": "chore(ops): live collection started",
+      "human_gate": true,
+      "gate_profile": "secret",
+      "allow_empty": true,
+      "status": "pending"
+    },
+    {
+      "id": "ops:2",
+      "subsystem": "ops",
+      "title": "Counts check (about 21:45)",
+      "plan": "docs/superpowers/plans/2026-12-13-ops.md",
+      "depends_on": [
+        "ops:1",
+        "collector:14"
+      ],
+      "effort": "low",
+      "files": {
+        "create": [
+          "results/early_check.json"
+        ],
+        "modify": [],
+        "test": []
+      },
+      "provides": [
+        "results/early_check.json (counts for both time bases, provisional tiers, median lags)"
+      ],
+      "requires": [
+        "ops: live collector running with salt present (data/raw/steerprint.sqlite, data/private/salt.txt)",
+        "command: steerprint early-check [--out PATH]"
+      ],
+      "gate": {
+        "run": "uv run steerprint early-check --out results/early_check.json",
+        "expect": "the last line is `early-check: written results/early_check.json`"
+      },
+      "commit": "data(ops): early counts check",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    }
+  ]
+}

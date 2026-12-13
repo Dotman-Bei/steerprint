@@ -74,12 +74,12 @@ Solidity/DeFi, TypeScript/React, Python/ML.
 | Step | Status | Artifact | Seat |
 |---|---|---|---|
 | 0 | done 2026-12-13 ~16:15 WAT (about 7 h behind the time plan) | `docs/idea-forge/2026-12-13-steerprint-brief.md`: Steerprint, Tracks 1 + 3 + dataset bounty | claude-opus-5-5, max |
-| 1 | next | `docs/superpowers/` | opus, xhigh |
-| 2 | pending | | |
-| 3 | pending | `docs/gates/` | |
+| 1 | phase 1 done 2026-12-13 ~17:35 WAT (spec, collector + ops plans, manifest v1, submission draft, stack rows); phase 2 (release, analysis, deliverables plans, ops extension, manifest v2) due 20:30 | `docs/superpowers/` | claude-opus-5-5, xhigh |
+| 2 | ready for the collector build (manifest v1); ops:1 (start collection) is a human gate at ~21:00 | | |
+| 3 | pending | `docs/gates/submission-draft.md` | |
 
 ## Next action
-User pastes the architect kickoff block (emitted by idea-forge on 2026-12-13) into a fresh session at the architect's settings (opus, xhigh). The time plan above slipped by about 7 h at Step 0; the architect should scope the plan to the 09:00 WAT internal target.
+Start the orchestrator on manifest v1 now, so the collector is built before ~21:00, when the user runs ops:1 (`init-salt`, then `collect --loop`). The architect session keeps writing the phase-2 plans and pushes manifest v2 by 20:30; the orchestrator picks it up on its next pull.
 
 ## Open blockers
 - User: register on the sprint page (free) and join the event Discord (https://discord.gg/XswWBvugYs), if not done.
