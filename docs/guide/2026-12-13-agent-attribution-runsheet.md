@@ -19,8 +19,8 @@
 - Prizes: paid by bank transfer from a US charity; 30% withholding for citizens of countries without a US tax treaty (https://apartresearch.com/sprints/prize-terms).
 
 ## Project repo
-- `Dotman-Bei/agent-attribution-2026` (private), created by the guide 2026-12-13.
-- Local clone: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\agent-attribution-2026`. Keep this folder name if the repo is renamed.
+- **`Dotman-Bei/steerprint`** (private): renamed by idea-forge on 2026-12-13 from `Dotman-Bei/agent-attribution-2026`, which the guide created that day. GitHub redirects the old name. Every kickoff from now on uses `REPO: Dotman-Bei/steerprint`.
+- Local clone: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\agent-attribution-2026` (folder name kept on purpose; `origin` now points at `https://github.com/Dotman-Bei/steerprint.git`).
 - Kit: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\build-system`.
 
 ## Tollgate
@@ -61,13 +61,13 @@ Solidity/DeFi, TypeScript/React, Python/ML.
 ## Step status
 | Step | Status | Artifact | Seat |
 |---|---|---|---|
-| 0 | next | `docs/idea-forge/` | opus, max |
-| 1 | pending | `docs/superpowers/` | opus, xhigh |
+| 0 | done 2026-12-13 ~16:35 WAT (about 7 h behind the time plan) | `docs/idea-forge/2026-12-13-steerprint-brief.md`: Steerprint, Tracks 1 + 3 + dataset bounty | claude-opus-5-5, max |
+| 1 | next | `docs/superpowers/` | opus, xhigh |
 | 2 | pending | | |
 | 3 | pending | `docs/gates/` | |
 
 ## Next action
-User pastes the idea-forge kickoff into a fresh session.
+User pastes the architect kickoff block (emitted by idea-forge on 2026-12-13) into a fresh session at the architect's settings (opus, xhigh). The time plan above slipped by about 7 h at Step 0; the architect should scope the plan to the 09:00 WAT internal target.
 
 ## Open blockers
 - User: register on the sprint page (free) and join the event Discord (https://discord.gg/XswWBvugYs), if not done.
