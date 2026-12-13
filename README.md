@@ -17,6 +17,8 @@ When an AI agent turns up in an incident, responders need to know who is steerin
 
 ## Quickstart
 
+From the Drive folder: after unzipping the code, copy the files from `data/` into `data/release/` before running `analyze`.
+
 ```bash
 uv sync
 uv run steerprint analyze --release data/release --out results

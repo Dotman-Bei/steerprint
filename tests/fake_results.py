@@ -20,7 +20,7 @@ TASKS = ("three_way", "unattended_vs_human", "operator_vs_third_party", "matched
 TIER_TEXT = {
     "A": "Three-way steering attribution from timing",
     "B": "Timing tells unattended from human-triggered runs; which human triggered a run is a measured null, with its interval",
-    "C": "Unattended vs human-triggered runs; the thin human class is described only, with no accuracy claim",
+    "C": "Unattended vs human-triggered runs; operator vs third party is described only, with no accuracy claim",
     "D": "The corpus plus descriptive timing contrasts; no held-out accuracy claim",
 }
 HEADLINE_TASK = {"A": "three_way", "B": "unattended_vs_human", "C": "unattended_vs_human", "D": None}

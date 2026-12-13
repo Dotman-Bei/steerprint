@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -50,3 +51,29 @@ def test_report_command_builds_a_pdf_that_passes(tmp_path, capsys):
     assert references_page(pages) <= 9
     html = (out / "report.html").read_text(encoding="utf-8")
     assert 'src="../results/figures/fig1_timeline.png"' in html
+
+
+def _render(folder: Path) -> str:
+    return render_template(TEMPLATE, build_context(load_results(folder), "figs"))
+
+
+def test_tier_c_describes_operator_vs_third_party_with_counts_from_results(tmp_path):
+    write_fake_results(tmp_path / "results", "C", audit=True)
+    md = _render(tmp_path / "results")
+    assert "thin human class" not in md and "thinner human class" not in md
+    assert "operator vs third party is described only, with no accuracy claim" in md
+    assert "operator vs third party is described but not scored: 60 of the 180 human-triggered episodes are third-party" in md
+    assert 150 <= count_words(abstract_text(md)) <= 250
+
+
+def test_results_say_when_the_hgb_and_gap_intervals_overlap(tmp_path):
+    folder = write_fake_results(tmp_path / "results", "C", audit=True)
+    overlap = "The HGB (T) and gap-baseline intervals overlap; no paired test was run, so we do not claim that HGB (T) beats the baseline."
+    assert overlap in _render(folder)
+    metrics = json.loads((folder / "metrics.json").read_text(encoding="utf-8"))
+    rows = metrics["first_output"]["unattended_vs_human"]["rows"]
+    rows["gap_threshold"]["ci"] = [0.60, 0.70]
+    rows["hgb_T"]["ci"] = [0.80, 0.90]
+    (folder / "metrics.json").write_text(json.dumps(metrics), encoding="utf-8")
+    assert overlap not in _render(folder)
+

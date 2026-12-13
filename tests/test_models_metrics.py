@@ -78,6 +78,7 @@ def test_claim_tiers():
     assert claim_tier(counts(big, big, big), None)["tier"] == "B"
     c = claim_tier(counts(big, big, small), 0.7)
     assert c["tier"] == "C" and c["headline_task"] == "unattended_vs_human"
+    assert c["headline"] == "Unattended vs human-triggered runs; operator vs third party is described only, with no accuracy claim"
     assert claim_tier(counts(small, big, big), 0.7)["tier"] == "D"
     df = pd.DataFrame({"steering_mode": ["unattended", "operator", "operator", "third_party"], "repo_id": ["r1", "r2", "r2", "r3"]})
     cc = class_counts(df)
