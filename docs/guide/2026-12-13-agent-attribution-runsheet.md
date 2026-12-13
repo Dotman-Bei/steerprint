@@ -1,0 +1,74 @@
+# Runsheet: Rogue AI: Early Warning & Attribution Hackathon
+
+## Event
+- URL: https://apartresearch.com/sprints/agent-attribution-2026
+- **Deadline: 2026-12-13 23:59 AoE = 2026-12-14 11:59 UTC = 2026-12-14 12:59 WAT.** Internal submit target: 2026-12-14 09:00 WAT.
+- Judging: three dimensions scored 1-5, no weights published: Impact Potential & Innovation; Execution Quality; Presentation & Clarity. A safety-rule breach disqualifies.
+- Teams of 1-5, solo allowed, online.
+
+### Event facts every step needs (read from the page on 2026-12-13)
+- Tracks: 1 Collect (find real agent activity, assess actor type; $2,000 / $1,000 / $500), 2 Simulate (sponsor White Circle; $1,250 / $750 / $500), 3 Attribute ($1,000 / $600 / $400; 1st is the Redberry evasion prize). Up to four $500 dataset bounties.
+- Six actor types: rogue agent alone or steering agents; misaligned agent very loosely supervised by a benign operator; misaligned agent loosely supervised; agent loosely steered by a malicious human; agent closely steered by a malicious human; agent hijacked by third-party injected content.
+- Submit: PDF report on Apart's template (max 8 pages excluding references and appendices, title + 150-250 word abstract, required appendix "Limitations and Dual-Use / Ethical Considerations"), code, data (tracks 1 and 2), one-page card. Video (3-5 min) optional. Code and data go in one Google Drive folder, view link in the form.
+- Template: https://docs.google.com/document/d/19mzyTP0A9yEOAH-Z9jx2OLNy4zy-nVOB_XMEcUEtkQg/copy?usp=sharing
+- Data schema: JSONL or CSV, one record per event: id, UTC timestamp, source, actor type (1-6), confidence 0-1. Track 1 adds stage (planning / acting / dormant) and evidence. Fields described in README.
+- The canary line in README.md must also appear in every data file.
+- Only the weekend's work is judged; pre-existing work must be marked. Made-up results or references can disqualify.
+- Safety: stay passive in the wild; honeypots only observe; simulations stay sealed; ask before scanning; report live finds privately to sprints@apartresearch.com with URGENT in the subject; handle data with care.
+- **Do not publish the project or the GitHub repo externally before the infohazard review finishes.** No public flip, no launch post.
+- Prizes: paid by bank transfer from a US charity; 30% withholding for citizens of countries without a US tax treaty (https://apartresearch.com/sprints/prize-terms).
+
+## Project repo
+- `Dotman-Bei/agent-attribution-2026` (private), created by the guide 2026-12-13.
+- Local clone: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\agent-attribution-2026`. Keep this folder name if the repo is renamed.
+- Kit: `C:\Users\bamig\Documents\VIBE CODE\Hackathons\build-system`.
+
+## Tollgate
+- `docs/tollgate/2026-12-13-tollgate.md`: 0 CLEAR, 1 CLEAR, 2 CLEAR (stack rows pending), 3 CLEAR (session rows re-probed at boot).
+
+## Goal
+Win a prize; the user asked for "any of the sponsor's track".
+
+## Skills
+Solidity/DeFi, TypeScript/React, Python/ML.
+
+## Strategy decisions
+| Step | Decision | Reason |
+|---|---|---|
+| 0a extractor | skip | No sponsor SDK is required, and the facts are recorded above |
+| 0 idea-forge | run, 75-minute box | No idea yet; the idea decides Impact & Innovation |
+| 1 architect | run; no `## Frontend contract` | Deliverable is a report, not an app |
+| 1.5 frontend-taste | skip | No UI. If one is ever added, seesaw.website is the only visual source |
+| 2 orchestrator | run, autonomous, report reviewed by the user | Deadline |
+| 2.5 demo-studio | skip | Video is optional |
+| 3 gate-concierge | closing pass; preflight only if the brief needs a key | Drive upload and form |
+
+- Tracks: **1 Collect (anchor)**: largest prize ladder, works on public data with no LLM budget, data is eligible for a $500 bounty. **3 Attribute** (second): $1,000 first prize sponsored by Redberry, needs labelled data. **2 Simulate** only with LLM API access, which this machine does not have.
+- Risk appetite: **safe-feasible**. About one build day; differentiate with the data source, not build size.
+- Sponsor depth: deep: none. Optional: Adaption credits. Skip: onBuzz, Anticells. White Circle / Redberry only if the track changes.
+- Mode: guided.
+
+## Time plan (WAT)
+| By | Milestone |
+|---|---|
+| Sun 09:30 | Brief committed |
+| Sun 11:30 | Spec, plans, manifest committed |
+| Sun 14:00 | Data collection running |
+| Mon 01:00 | Results final, report drafted |
+| Mon 07:00 | Report, card, data package reviewed by user |
+| Mon 09:00 | Submitted |
+
+## Step status
+| Step | Status | Artifact | Seat |
+|---|---|---|---|
+| 0 | next | `docs/idea-forge/` | opus, max |
+| 1 | pending | `docs/superpowers/` | opus, xhigh |
+| 2 | pending | | |
+| 3 | pending | `docs/gates/` | |
+
+## Next action
+User pastes the idea-forge kickoff into a fresh session.
+
+## Open blockers
+- User: register on the sprint page (free) and join the event Discord (https://discord.gg/XswWBvugYs), if not done.
+- No LLM API key is set on this machine; ollama is installed with no models.
