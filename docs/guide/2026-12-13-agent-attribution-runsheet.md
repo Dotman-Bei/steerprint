@@ -61,7 +61,7 @@ Solidity/DeFi, TypeScript/React, Python/ML.
 ## Step status
 | Step | Status | Artifact | Seat |
 |---|---|---|---|
-| 0 | done 2026-12-13 ~16:35 WAT (about 7 h behind the time plan) | `docs/idea-forge/2026-12-13-steerprint-brief.md`: Steerprint, Tracks 1 + 3 + dataset bounty | claude-opus-5-5, max |
+| 0 | done 2026-12-13 ~16:15 WAT (about 7 h behind the time plan) | `docs/idea-forge/2026-12-13-steerprint-brief.md`: Steerprint, Tracks 1 + 3 + dataset bounty | claude-opus-5-5, max |
 | 1 | next | `docs/superpowers/` | opus, xhigh |
 | 2 | pending | | |
 | 3 | pending | `docs/gates/` | |
