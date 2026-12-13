@@ -1,0 +1,22 @@
+# Code-search discovery for Steerprint (spec 3.1). Edit to re-aim discovery; no code change needed.
+# Progress is kept per (term, shard), so reordering terms changes priority without losing work.
+terms = [
+    "claude-code-action issues opened",
+    "claude-code-action issue_comment",
+    "claude-code-action cron",
+    "codex-action",
+    "run-gemini-cli",
+    "opencode cron",
+    "opencode github",
+    "claude-code-action",
+]
+shards = [
+    "size:<1000",
+    "size:1000..1499",
+    "size:1500..1999",
+    "size:2000..2999",
+    "size:3000..4999",
+    "size:5000..9999",
+    "size:>=10000",
+]
+max_pages = 10
