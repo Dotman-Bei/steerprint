@@ -74,12 +74,12 @@ Solidity/DeFi, TypeScript/React, Python/ML.
 | Step | Status | Artifact | Seat |
 |---|---|---|---|
 | 0 | done 2026-12-13 ~16:15 WAT (about 7 h behind the time plan) | `docs/idea-forge/2026-12-13-steerprint-brief.md`: Steerprint, Tracks 1 + 3 + dataset bounty | claude-opus-5-5, max |
-| 1 | phase 1 done 2026-12-13 ~17:35 WAT (spec, collector + ops plans, manifest v1, submission draft, stack rows); phase 2 (release, analysis, deliverables plans, ops extension, manifest v2) due 20:30 | `docs/superpowers/` | claude-opus-5-5, xhigh |
-| 2 | ready for the collector build (manifest v1); ops:1 (start collection) is a human gate at ~21:00 | | |
+| 1 | done. Phase 1 ~17:35 WAT (spec, collector + ops plans, manifest v1, submission draft, stack rows). Phase 2 ~18:45 WAT: release, analysis and deliverables plans, ops Tasks 3-9, manifest v2 (43 tasks, validated). Every plan's code was run in scratch at its gate counts, and the four plan reviews were applied | `docs/superpowers/` | claude-opus-5-5, xhigh |
+| 2 | ready for manifest v2 (43 tasks). Human gates: ops:1 start collection (~21:00, secret), ops:6 label audit (~05:15, account), ops:8 Google Docs template move (before 07:00, account) | | |
 | 3 | pending | `docs/gates/submission-draft.md` | |
 
 ## Next action
-Start the orchestrator on manifest v1 now, so the collector is built before ~21:00, when the user runs ops:1 (`init-salt`, then `collect --loop`). The architect session keeps writing the phase-2 plans and pushes manifest v2 by 20:30; the orchestrator picks it up on its next pull.
+Run the orchestrator on manifest v2 now (pull first). It builds the collector before ~21:00, when the user runs ops:1 (`init-salt`, then `collect --loop`), then builds release, analysis and deliverables while data arrives. Timed ops: counts check ~21:45, separability ~23:00, draft ~01:30, freeze not before 05:05. The user is needed at ~21:00, ~05:15 (label audit) and before 07:00 (template move), and must email the verification packet after the freeze.
 
 ## Open blockers
 - User: register on the sprint page (free) and join the event Discord (https://discord.gg/XswWBvugYs), if not done.
