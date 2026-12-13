@@ -1,0 +1,101 @@
+{
+  "counts": {
+    "first_output": {
+      "human": {
+        "episodes": 651,
+        "repos": 58
+      },
+      "operator": {
+        "episodes": 651,
+        "repos": 58
+      },
+      "third_party": {
+        "episodes": 0,
+        "repos": 0
+      },
+      "unattended": {
+        "episodes": 0,
+        "repos": 0
+      }
+    },
+    "run_start": {
+      "human": {
+        "episodes": 1646,
+        "repos": 91
+      },
+      "operator": {
+        "episodes": 1631,
+        "repos": 88
+      },
+      "third_party": {
+        "episodes": 15,
+        "repos": 5
+      },
+      "unattended": {
+        "episodes": 0,
+        "repos": 0
+      }
+    }
+  },
+  "episodes_total": 4211,
+  "generated_at": "2026-12-13T18:49:11Z",
+  "headline_time_basis": "first_output",
+  "lag_under_30s": [],
+  "median_lag_s": {
+    "claude_code": {
+      "operator": 48.0
+    }
+  },
+  "minimums": {
+    "episodes": 40,
+    "repos": 8
+  },
+  "needs_user_decision": false,
+  "projected": {
+    "first_output": {
+      "human": {
+        "episodes": 651,
+        "repos": 58
+      },
+      "operator": {
+        "episodes": 651,
+        "repos": 58
+      },
+      "third_party": {
+        "episodes": 0,
+        "repos": 0
+      },
+      "unattended": {
+        "episodes": 0,
+        "repos": 0
+      }
+    },
+    "run_start": {
+      "human": {
+        "episodes": 1646,
+        "repos": 91
+      },
+      "operator": {
+        "episodes": 1631,
+        "repos": 88
+      },
+      "third_party": {
+        "episodes": 15,
+        "repos": 5
+      },
+      "unattended": {
+        "episodes": 0,
+        "repos": 0
+      }
+    }
+  },
+  "projection_factor": 1.0,
+  "provisional_tier": {
+    "first_output": "D",
+    "run_start": "D"
+  },
+  "workflows": {
+    "fetched": 116,
+    "queued": 116
+  }
+}
