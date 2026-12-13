@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "unattended": {
+      "episodes": 3390,
+      "repos": 242
+    },
+    "operator": {
+      "episodes": 2168,
+      "repos": 205
+    },
+    "third_party": {
+      "episodes": 3,
+      "repos": 1
+    },
+    "human": {
+      "episodes": 2171,
+      "repos": 205
+    }
+  },
+  "operator_vs_third_party": {
+    "status": "insufficient",
+    "n_episodes": 2171,
+    "n_repos": 205
+  }
+}
