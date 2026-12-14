@@ -16,7 +16,10 @@ the closing pass and pastes the result into the form.
 
 ### Project title
 
-Steerprint: Who Pulled the Trigger? Telling Scheduled from Human-Triggered AI Agents by Public Timing
+Steerprint: Telling Unattended AI Agents from Human-Triggered Ones by Public Timing
+
+(Changed 2026-12-14 by the user from "Steerprint: Who Pulled the Trigger? Telling Scheduled from Human-Triggered AI
+Agents by Public Timing". The card PDF and README in the Drive folder still carry the old title.)
 
 ### Abstract (150-250 words; must equal the report's abstract)
 
