@@ -163,7 +163,7 @@ def product_mix(counts: dict[str, int] | None) -> dict[str, Any] | None:
         return None
     total = sum(counts.values())
     items = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
-    parts = [f"{PRODUCT_LABELS.get(k, k)} {fmt_int(v)} ({fmt_pct(v / total)})" for k, v in items]
+    parts = [f"{PRODUCT_LABELS.get(k, k)} {fmt_int(v)} ({fmt_pct(v / total, 1)})" for k, v in items]
     return {"total": total, "text": _join(parts)}
 
 

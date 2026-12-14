@@ -159,6 +159,26 @@ def test_limitations_give_link_share_and_product_mix(tmp_path):
     write_fake_results(tmp_path / "results", "C", audit=True)
     lim = _render(tmp_path / "results").split("### Limitations")[1].split("###")[0]
     assert "The headline covers only runs with a linked public output, 71% of labelled episodes" in lim
-    assert "of the 4,210 labelled episodes, Claude Code 3,500 (83%), Codex 410 (10%), Gemini CLI 210 (5%) and opencode 90 (2%)" in lim
-    assert "of the 1,810 headline episodes, Claude Code 1,700 (94%), Codex 100 (6%) and opencode 10 (1%)" in lim
+    assert "of the 4,210 labelled episodes, Claude Code 3,500 (83.1%), Codex 410 (9.7%), Gemini CLI 210 (5.0%) and opencode 90 (2.1%)" in lim
+    assert "of the 1,810 headline episodes, Claude Code 1,700 (93.9%), Codex 100 (5.5%) and opencode 10 (0.6%)" in lim
+
+
+def test_binary_evasion_wording_when_delay_never_reaches_chance(tmp_path):
+    folder = write_fake_results(tmp_path / "results", "C", audit=True)
+    ev = json.loads((folder / "evasion_binary.json").read_text(encoding="utf-8"))
+    ev["e1"]["hgb_T"]["recall_unattended"] = [0.93, 0.93, 0.93, 0.93, 0.94, 0.94, 0.95, 0.95]
+    ev["e1"]["hgb_T"]["ba"][-1] = 0.79
+    ev["cost"]["recall_crossing_minutes"] = None
+    ev["cost"]["ci_crossing_minutes"] = None
+    (folder / "evasion_binary.json").write_text(json.dumps(ev), encoding="utf-8")
+    md = _render(folder)
+    par = md.split("**Evasion.**")[1].split("\n\n")[0]
+    assert "erodes" not in par and "falls to chance at no tested D" not in par
+    assert ("random delay of up to 240 minutes did not hide the schedule signal: HGB (T) recall of unattended "
+            "episodes stayed between 0.93 and 0.95 at every tested D, and the lower end of the interval never reached chance") in par
+    assert "the drop is on the human-triggered side, whose recall falls to 0.63" in par
+    assert "and unattended recall to 0.30" in par
+    card = render_template(Path("card/card.md.j2"), build_context(load_results(folder), "figs"))
+    assert "Added random delay hides a schedule" not in card
+    assert "random delay of up to 240 minutes did not hide a schedule" in card
 
