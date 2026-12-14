@@ -9,7 +9,7 @@ from steerprint.config import home, results_dir
 from steerprint.report.pdf import html_to_pdf, page_count
 from steerprint.report.render import rel_dir, render_document
 
-TITLE = "Steerprint: Who Pulled the Trigger?"
+TITLE = "Steerprint: Who Pulled the Trigger? Telling Scheduled from Human-Triggered AI Agents by Public Timing"
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:

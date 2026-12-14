@@ -167,6 +167,8 @@ def _fig3(results: dict[str, Any], out_dir: Path) -> Path:
 def _fig4(results: dict[str, Any], out_dir: Path) -> Path:
     fig, ax = plt.subplots(figsize=(6.5, 3.4))
     ev = results.get("evasion", {})
+    if ev.get("status") != "ok":
+        ev = results.get("evasion_binary", {})
     if ev.get("status") == "ok":
         e1 = ev["e1"]
         xs = e1["D_minutes"]
@@ -174,12 +176,16 @@ def _fig4(results: dict[str, Any], out_dir: Path) -> Path:
         styles = {"reactivity": COLORS["operator"], "schedule": COLORS["unattended"], "diurnal": COLORS["third_party"]}
         for name, color in styles.items():
             ax.plot(xs, e1["groups"][name]["ba"], marker=".", color=color, label=f"{name} only")
+        if ev.get("task", "three_way") != "three_way":
+            ax.plot(xs, e1["hgb_T"]["recall_unattended"], marker="o", linestyle=":", color="#009E73",
+                    label="HGB (T) recall, unattended")
         ax.axhline(ev["cost"]["chance"], color=COLORS["human"], linestyle="--", linewidth=1, label="chance")
         ax.set_xscale("symlog", linthresh=2)
         ax.set_xticks(xs, [str(x) for x in xs], fontsize=8)
         ax.set_ylim(0, 1)
         ax.set_xlabel("E1: random delay up to D minutes added to every agent action")
-        ax.set_ylabel("three-way balanced accuracy")
+        task = ev.get("task", "three_way")
+        ax.set_ylabel("three-way balanced accuracy" if task == "three_way" else "unattended vs human\nbalanced accuracy")
         ax.legend(fontsize=7, frameon=False)
     else:
         _note(ax, "evasion curves: insufficient data")

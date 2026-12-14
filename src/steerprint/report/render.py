@@ -17,7 +17,8 @@ from steerprint.yardstick import words
 REQUIRED_RESULTS = (
     "claim", "metrics", "early_curve", "lopo", "evasion", "sensitivity", "corpus_stats", "census",
 )
-OPTIONAL_RESULTS = ("label_audit",)
+OPTIONAL_RESULTS = ("label_audit", "evasion_binary", "figures")
+PRODUCT_LABELS = {"claude_code": "Claude Code", "codex": "Codex", "gemini_cli": "Gemini CLI", "opencode": "opencode"}
 ROW_LABELS = {
     "majority": "Majority", "gap_threshold": "Gap threshold", "lr_T": "LR (T)", "hgb_T": "HGB (T)",
     "hgb_TS": "HGB (T+S)", "hgb_TSC": "HGB (T+S+C)", "role_lookup": "Role lookup (leaky)",
@@ -149,6 +150,45 @@ def above_chance(view: dict[str, Any]) -> bool:
     return bool(ci) and ci[0] is not None and ci[0] > view["chance"]
 
 
+def intervals_overlap(a: Any, b: Any) -> bool:
+    """True when two [low, high] intervals share any point."""
+    if not a or not b or None in (a[0], a[1], b[0], b[1]):
+        return False
+    return a[1] >= b[0] and b[1] >= a[0]
+
+
+def product_mix(counts: dict[str, int] | None) -> dict[str, Any] | None:
+    """Products by episode count, largest first, with each one's share of the total."""
+    if not counts:
+        return None
+    total = sum(counts.values())
+    items = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    parts = [f"{PRODUCT_LABELS.get(k, k)} {fmt_int(v)} ({fmt_pct(v / total)})" for k, v in items]
+    return {"total": total, "text": _join(parts)}
+
+
+def _join(parts: list[str]) -> str:
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+FIG1_AGENT = {"unattended": "a scheduled agent", "operator": "an operator-triggered agent",
+              "third_party": "a third-party-triggered agent"}
+NUMBER_WORDS = {1: "one", 2: "two", 3: "three"}
+
+
+def fig1_caption(classes: list[str] | None) -> dict[str, Any] | None:
+    """Which recorded-trigger agents Figure 1 shows, and which class had no qualifying agent."""
+    if classes is None:
+        return None
+    shown = [c for c in FIG1_AGENT if c in classes]
+    missing = [FIG1_AGENT[c].split(" ", 1)[1] for c in FIG1_AGENT if c not in classes]
+    return {
+        "n": NUMBER_WORDS.get(len(shown), str(len(shown))),
+        "shown": _join([FIG1_AGENT[c] for c in shown]) if shown else "",
+        "missing": ("no " + _join(missing) + " qualified") if missing else "",
+    }
+
+
 def lag_rows(corpus: dict[str, Any]) -> list[dict[str, Any]]:
     """Median seconds from run start to first output, per product, for the three headline classes."""
     out = []
@@ -168,7 +208,13 @@ def build_context(res: dict[str, Any], fig_dir: str) -> dict[str, Any]:
     rs = {t: v for t, v in res["metrics"]["run_start"].items() if t in scored}
     task = claim["headline_task"] if claim["headline_task"] in scored else None
     three_scored = "three_way" in scored
-    ev = res["evasion"] if three_scored else {"status": "not_scored"}
+    binary = res.get("evasion_binary") or {"status": "insufficient"}
+    if three_scored:
+        ev = res["evasion"]
+    elif "unattended_vs_human" in scored and binary.get("status") == "ok":
+        ev = binary  # the binary evasion run, added after the freeze for tiers that may not score three-way
+    else:
+        ev = {"status": "not_scored"}
     early = res["early_curve"] if three_scored else []
     census = res["census"] or []
     corpus = res["corpus_stats"]
@@ -209,6 +255,11 @@ def build_context(res: dict[str, Any], fig_dir: str) -> dict[str, Any]:
         "lopo_ok": any(x["ok"] for x in lopo),
         "ev": ev,
         "ev_ok": ev_ok,
+        "ev_binary": ev_ok and ev.get("task") == "unattended_vs_human",
+        "head_gap_overlap": bool(head.get("ok")) and intervals_overlap(head["hgb"].get("ci"), head["gap"].get("ci")),
+        "fig1": fig1_caption(((res.get("figures") or {}).get("fig1") or {}).get("classes")),
+        "mix_all": product_mix(corpus.get("by_product")),
+        "mix_headline": product_mix(corpus.get("headline_by_product")),
         "ev_cross": ev["cost"]["recall_crossing_minutes"] if ev_ok else None,
         "sens_contrib": {k: _task_view(v if k in scored else None) for k, v in res["sensitivity"]["contributor"].items()},
         "sens_basis": {k: _task_view(v if k in scored else None) for k, v in res["sensitivity"]["basis_switch"].items()},

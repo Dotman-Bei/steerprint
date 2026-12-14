@@ -107,6 +107,25 @@ def results_payload(tier: str = "A", audit: bool = True, all_ok: bool = True) ->
         }
     else:
         evasion = {"status": "insufficient", "n_episodes": 40}
+    binary_ok = all_ok or tier != "D"
+    if binary_ok:
+        evasion_binary = {
+            "status": "ok", "task": "unattended_vs_human",
+            "e1": {
+                "D_minutes": [0, 2, 5, 10, 30, 60, 120, 240],
+                "hgb_T": {
+                    "ba": [0.86, 0.85, 0.83, 0.8, 0.72, 0.64, 0.57, 0.53],
+                    "ci": [[0.8, 0.9], [0.79, 0.9], [0.77, 0.88], [0.74, 0.85], [0.66, 0.78], [0.58, 0.7], [0.51, 0.63], [0.47, 0.59]],
+                    "recall_unattended": [0.92, 0.9, 0.86, 0.8, 0.66, 0.52, 0.45, 0.4],
+                },
+                "groups": {g: {"ba": [0.6] * 8} for g in ("reactivity", "schedule", "diurnal")},
+            },
+            "e2": {"ba": 0.78, "ci": [0.72, 0.83], "recall_unattended": 0.7, "share_deferred": 0.4, "mean_deferral_min": 280.0},
+            "e3": {"ba": 0.61, "ci": [0.55, 0.67], "recall_unattended": 0.3, "share_dropped": 0.2, "mean_delay_min": 120.0},
+            "cost": {"chance": 0.5, "recall_crossing_minutes": 82.5, "ci_crossing_minutes": 120.0},
+        }
+    else:
+        evasion_binary = {"status": "insufficient", "n_episodes": 40}
     sensitivity = {
         "contributor": {t: _task(t, 0.6, ok=op_ok) for t in ("three_way", "operator_vs_third_party")},
         "basis_switch": {t: _task(t, 0.66, ok=op_ok) for t in ("three_way", "operator_vs_third_party")},
@@ -116,6 +135,7 @@ def results_payload(tier: str = "A", audit: bool = True, all_ok: bool = True) ->
         "n_episodes": 4210, "n_repos": 388, "n_agents": 431, "n_actions": 9120, "n_venue_events": 88210,
         "by_class": {"automation": 820, "operator": 1310, "third_party": 640, "unattended": 1440},
         "by_product": {"claude_code": 3500, "codex": 410, "gemini_cli": 210, "opencode": 90},
+        "headline_by_product": {"claude_code": 1700, "codex": 100, "opencode": 10},
         "by_event": {"issue_comment": 1500, "issues": 700, "schedule": 1440, "workflow_dispatch": 300, "push": 270},
         "by_role": {"MEMBER": 300, "NONE": 500, "OWNER": 900, "none": 2510},
         "headline": counts, "runstart": counts, "link_rate": 0.71, "capture_latency_s_median": 412.0,
@@ -134,6 +154,8 @@ def results_payload(tier: str = "A", audit: bool = True, all_ok: bool = True) ->
     out: dict[str, object] = {
         "claim.json": claim, "metrics.json": metrics, "early_curve.json": early, "lopo.json": lopo,
         "evasion.json": evasion, "sensitivity.json": sensitivity, "corpus_stats.json": corpus, "census.json": census,
+        "evasion_binary.json": evasion_binary,
+        "figures.json": {"fig1": {"classes": ["unattended", "operator"] if thin else ["unattended", "operator", "third_party"]}},
     }
     if audit:
         out["label_audit.json"] = {

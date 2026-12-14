@@ -62,3 +62,13 @@ def test_run_evasion_small():
     assert e1["hgb_T"]["recall_unattended"][0] > 0.8
     assert 0.0 <= res["e2"]["share_deferred"] <= 1.0 and 0.0 <= res["e3"]["share_dropped"] <= 1.0
     assert set(res["cost"]) == {"chance", "recall_crossing_minutes", "ci_crossing_minutes"}
+
+
+def test_run_evasion_binary_task():
+    res = run_evasion(frames(make_records(n_repos_per_class=8, eps_per_agent=6)), n_boot=10, task="unattended_vs_human")
+    assert res["status"] == "ok" and res["task"] == "unattended_vs_human"
+    assert res["cost"]["chance"] == 0.5
+    assert len(res["e1"]["hgb_T"]["recall_unattended"]) == len(D_MINUTES)
+    assert res["e1"]["hgb_T"]["recall_unattended"][0] > 0.8
+    assert run_evasion(frames(make_records(n_repos_per_class=8, eps_per_agent=6)), n_boot=10)["task"] == "three_way"
+

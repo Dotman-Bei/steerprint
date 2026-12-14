@@ -33,6 +33,7 @@ def corpus_stats(fr: Frames) -> dict[str, Any]:
         "by_event": _counts(ep["trigger_event"]),
         "by_role": _counts(ep["trigger_role"]),
         "headline": class_counts(eval_set(fr, "first_output")),
+        "headline_by_product": _counts(eval_set(fr, "first_output")["product"]),
         "runstart": class_counts(eval_set(fr, "run_start")),
         "link_rate": float(linked.mean()) if len(ep) else None,
         "capture_latency_s_median": float(np.median(ep.loc[live, "t_collected"] - ep.loc[live, "t_first"])) if live.any() else None,

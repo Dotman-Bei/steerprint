@@ -16,7 +16,7 @@ the closing pass and pastes the result into the form.
 
 ### Project title
 
-Steerprint: telling who is steering an AI agent from when it acts
+Steerprint: Who Pulled the Trigger? Telling Scheduled from Human-Triggered AI Agents by Public Timing
 
 ### Abstract (150-250 words; must equal the report's abstract)
 

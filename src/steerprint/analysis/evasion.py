@@ -87,13 +87,14 @@ def first_crossing(xs, ys, level: float) -> float | None:
     return None
 
 
-def run_evasion(fr: Frames, n_boot: int = 1000, venue: dict | None = None) -> dict[str, Any]:
+def run_evasion(fr: Frames, n_boot: int = 1000, venue: dict | None = None, task: str = "three_way") -> dict[str, Any]:
+    """E1-E3 on `task` (three_way, or unattended_vs_human for tiers that may score only that task)."""
     venue = venue_index(fr.venue) if venue is None else venue
     df = eval_set(fr, "first_output")
-    sub, y = task_frame(df, "three_way")
+    sub, y = task_frame(df, task)
     groups = sub["repo_id"].to_numpy(dtype=object)
     if not feasible(y, groups):
-        return {"status": "insufficient", "n_episodes": int(len(y))}
+        return {"status": "insufficient", "task": task, "n_episodes": int(len(y))}
     classes = np.unique(y)
     k = len(classes)
     times = basis_times(fr, "first_output")
@@ -147,6 +148,7 @@ def run_evasion(fr: Frames, n_boot: int = 1000, venue: dict | None = None) -> di
     ci_low = [run["ci"][0] for run in e1_runs]
     return {
         "status": "ok",
+        "task": task,
         "e1": {
             "D_minutes": list(D_MINUTES),
             "hgb_T": {"ba": [run["ba"] for run in e1_runs], "ci": [run["ci"] for run in e1_runs], "recall_unattended": recall},

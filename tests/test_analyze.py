@@ -29,6 +29,12 @@ def test_end_to_end_meets_minimums_without_network(tmp_path, no_network):
     assert metrics["first_output"]["unattended_vs_human"]["rows"]["hgb_T"]["point"] > 0.8
     claim = json.loads((tmp_path / "results" / "claim.json").read_text(encoding="utf-8"))
     assert claim["counts"]["unattended"] == {"episodes": 156, "repos": 26}
+    binary = json.loads((tmp_path / "results" / "evasion_binary.json").read_text(encoding="utf-8"))
+    assert binary["status"] == "ok" and binary["task"] == "unattended_vs_human" and binary["cost"]["chance"] == 0.5
+    figs = json.loads((tmp_path / "results" / "figures.json").read_text(encoding="utf-8"))
+    assert figs["fig1"]["classes"] == ["unattended", "operator", "third_party"]
+    stats = json.loads((tmp_path / "results" / "corpus_stats.json").read_text(encoding="utf-8"))
+    assert sum(stats["headline_by_product"].values()) == sum(c["episodes"] for k, c in claim["counts"].items() if k != "human")
     census = json.loads((tmp_path / "results" / "census.json").read_text(encoding="utf-8"))
     assert census[0]["group"] == "all" and census[0]["n_workflows"] == 78
 

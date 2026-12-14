@@ -12,13 +12,13 @@ import numpy as np
 from steerprint.analysis.evaluate import run_evaluation
 from steerprint.analysis.evasion import run_evasion
 from steerprint.analysis.features import venue_index
-from steerprint.analysis.figures import make_figures
+from steerprint.analysis.figures import CLASSES, make_figures, select_window
 from steerprint.analysis.load import frames, read_release
 from steerprint.analysis.stats import corpus_stats
 
 RESULT_FILES = (
     "claim.json", "metrics.json", "early_curve.json", "lopo.json", "evasion.json",
-    "sensitivity.json", "corpus_stats.json", "census.json",
+    "sensitivity.json", "corpus_stats.json", "census.json", "evasion_binary.json", "figures.json",
 )
 
 
@@ -48,6 +48,9 @@ def analyze(release: Path, out: Path, n_boot: int = 1000) -> dict[str, Any]:
     venue = venue_index(fr.venue)
     ev = run_evaluation(fr, n_boot, venue)
     evasion = run_evasion(fr, n_boot, venue)
+    # Added after the freeze: the same E1-E3 on the binary task, for tiers that may not score three-way.
+    evasion_binary = run_evasion(fr, n_boot, venue, task="unattended_vs_human")
+    picks = select_window(fr)["picks"]
     out.mkdir(parents=True, exist_ok=True)
     payload = {
         "claim.json": ev["claim"],
@@ -58,11 +61,14 @@ def analyze(release: Path, out: Path, n_boot: int = 1000) -> dict[str, Any]:
         "sensitivity.json": ev["sensitivity"],
         "corpus_stats.json": corpus_stats(fr),
         "census.json": fr.census,
+        "evasion_binary.json": evasion_binary,
+        "figures.json": {"fig1": {"classes": [c for c in CLASSES if c in picks]}},
     }
     for name in RESULT_FILES:
         _write(out / name, payload[name])
     figures = make_figures(
-        fr, {"metrics": ev["metrics"], "claim": ev["claim"], "early_curve": ev["early_curve"], "evasion": evasion},
+        fr, {"metrics": ev["metrics"], "claim": ev["claim"], "early_curve": ev["early_curve"], "evasion": evasion,
+             "evasion_binary": evasion_binary},
         out / "figures",
     )
     return {"tier": ev["claim"]["tier"], "files": list(RESULT_FILES), "figures": [p.name for p in figures]}

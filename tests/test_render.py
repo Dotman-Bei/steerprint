@@ -39,7 +39,9 @@ def test_context_for_every_tier(tmp_path, tier):
     ctx = build_context(load_results(tmp_path / "results"), "../results/figures")
     assert ctx["tier"] == tier and ctx["canary"] == CANARY
     assert ctx["head"]["ok"] is (tier != "D")
-    assert ctx["ev_ok"] is ctx["early_ok"] is ctx["three_scored"] is (tier in ("A", "B"))
+    assert ctx["early_ok"] is ctx["three_scored"] is (tier in ("A", "B"))
+    # Tier C shows the binary evasion run (added after the freeze); D shows none.
+    assert ctx["ev_ok"] is (tier != "D") and ctx["ev_binary"] is (tier == "C")
     assert ctx["three"]["ok"] is ctx["optp"]["ok"] is (tier in ("A", "B"))
     assert len(ctx["table_first"]["headers"]) == {"A": 4, "B": 4, "C": 1, "D": 0}[tier]
     assert ctx["head_above"] is (tier != "D") and ctx["lag_rows"][0]["product"] == "claude_code"
