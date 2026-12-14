@@ -63,6 +63,11 @@
       "repos": 315
     }
   },
+  "headline_by_product": {
+    "claude_code": 7054,
+    "codex": 19,
+    "opencode": 50
+  },
   "lag_run_start_to_action_s_median": {
     "claude_code": {
       "automation": 76.0,

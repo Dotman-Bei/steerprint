@@ -1,4 +1,5 @@
 {
   "n_episodes": 7123,
-  "status": "insufficient"
+  "status": "insufficient",
+  "task": "three_way"
 }
