@@ -53,3 +53,8 @@ while you read the doc; 7 can go any time; 4, 5 and 6 last. Target first submiss
 - 08:40 form read (nothing filled): fields are title, summary, PDF, publishing, Tracks 1/2/3 checkboxes, recording URL, code URL,
   slides file, image file, additional material URL, team name, location, member name/email/Discord/Scholar.
   No Redberry option (Redberry sponsors Track 3's 1st prize) and no dataset-bounty field.
+- 08:51 gate 3 amendment (user's instruction): the old steerprint-code.zip (827 KB, held internal planning notes and a local path)
+  moved to Drive's bin (that one file only, user-authorised); rebuilt dist/upload/steerprint-code.zip (818,428 B,
+  sha256 370135d4...) uploaded in its place. Checked before upload: no brief, runsheet, gates, ops plan or .claude/;
+  no local paths or personal identifiers. It still holds docs/superpowers/{manifest.json, plans (analysis, collector,
+  deliverables, release), specs/steerprint-design.md}. Folder holds 7 files. `steerprint bundle` not run; dist/upload not rebuilt.
