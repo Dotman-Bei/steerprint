@@ -1,101 +1,104 @@
 {
   "by_class": {
-    "automation": 6798,
-    "operator": 15503,
-    "third_party": 1783,
-    "unattended": 33099
+    "automation": 9959,
+    "operator": 19082,
+    "third_party": 3477,
+    "unattended": 44475
   },
   "by_event": {
-    "issue_comment": 274,
-    "issues": 644,
-    "pull_request": 11215,
-    "pull_request_review": 27,
+    "issue_comment": 303,
+    "issues": 1234,
+    "pull_request": 14822,
+    "pull_request_review": 34,
     "pull_request_review_comment": 25,
-    "pull_request_target": 41,
-    "push": 4018,
+    "pull_request_target": 418,
+    "push": 5766,
     "release": 3,
-    "repository_dispatch": 57,
-    "schedule": 33099,
-    "workflow_dispatch": 5060,
-    "workflow_run": 2720
+    "repository_dispatch": 114,
+    "schedule": 44475,
+    "workflow_dispatch": 5723,
+    "workflow_run": 4076
   },
   "by_product": {
-    "claude_code": 57082,
-    "codex": 30,
+    "claude_code": 76745,
+    "codex": 177,
     "opencode": 71
   },
   "by_role": {
-    "COLLABORATOR": 1235,
-    "CONTRIBUTOR": 1668,
-    "MEMBER": 958,
-    "NONE": 115,
-    "OWNER": 8250,
-    "none": 44957
+    "COLLABORATOR": 2043,
+    "CONTRIBUTOR": 3360,
+    "MEMBER": 1285,
+    "NONE": 117,
+    "OWNER": 10031,
+    "none": 60157
   },
-  "capture_latency_s_median": 3516.0,
+  "capture_latency_s_median": 3769.0,
   "exclusions": [
     {
       "exclusion_reason": "bot_trigger",
-      "n_episodes": 3446,
-      "n_repos": 109
+      "n_episodes": 6547,
+      "n_repos": 143
     },
     {
       "exclusion_reason": "role_unknown",
-      "n_episodes": 30,
-      "n_repos": 3
+      "n_episodes": 55,
+      "n_repos": 6
     }
   ],
   "headline": {
     "human": {
-      "episodes": 2214,
-      "repos": 210
+      "episodes": 2813,
+      "repos": 256
     },
     "operator": {
-      "episodes": 2211,
-      "repos": 210
+      "episodes": 2808,
+      "repos": 256
     },
     "third_party": {
-      "episodes": 3,
-      "repos": 1
+      "episodes": 5,
+      "repos": 2
     },
     "unattended": {
-      "episodes": 3453,
-      "repos": 255
+      "episodes": 4310,
+      "repos": 315
     }
   },
   "lag_run_start_to_action_s_median": {
     "claude_code": {
-      "automation": 55.0,
-      "operator": 48.0,
-      "third_party": 47.0,
-      "unattended": 125.0
+      "automation": 76.0,
+      "operator": 59.0,
+      "third_party": 68.0,
+      "unattended": 135.0
+    },
+    "codex": {
+      "operator": 8.0
     },
     "opencode": {
       "unattended": 132.0
     }
   },
-  "link_rate": 0.217512,
-  "n_actions": 24684,
-  "n_agents": 897,
-  "n_episodes": 57183,
-  "n_repos": 766,
-  "n_venue_events": 215391,
+  "link_rate": 0.220838,
+  "n_actions": 35684,
+  "n_agents": 1089,
+  "n_episodes": 76993,
+  "n_repos": 907,
+  "n_venue_events": 273490,
   "runstart": {
     "human": {
-      "episodes": 5267,
-      "repos": 302
+      "episodes": 6569,
+      "repos": 367
     },
     "operator": {
-      "episodes": 5170,
-      "repos": 297
+      "episodes": 6470,
+      "repos": 362
     },
     "third_party": {
-      "episodes": 97,
-      "repos": 10
+      "episodes": 99,
+      "repos": 11
     },
     "unattended": {
-      "episodes": 13836,
-      "repos": 524
+      "episodes": 17948,
+      "repos": 640
     }
   }
 }

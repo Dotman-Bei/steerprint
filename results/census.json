@@ -1,24 +1,35 @@
 [
   {
     "group": "all",
-    "n_active": 1063,
-    "n_workflows": 4018,
-    "share_explicit_write": 0.9579,
-    "share_has_cron": 0.4345,
-    "share_hosted_runner": 0.9853,
-    "share_outsider_triggerable": 0.5316,
-    "share_perms_unspecified": 0.0102,
-    "share_uses_secrets": 0.9873
+    "n_active": 1231,
+    "n_workflows": 4343,
+    "share_explicit_write": 0.9512,
+    "share_has_cron": 0.4633,
+    "share_hosted_runner": 0.9839,
+    "share_outsider_triggerable": 0.5054,
+    "share_perms_unspecified": 0.0115,
+    "share_uses_secrets": 0.9837
   },
   {
     "group": "claude_code",
-    "n_active": 1061,
-    "n_workflows": 4015,
-    "share_explicit_write": 0.9582,
-    "share_has_cron": 0.4341,
-    "share_hosted_runner": 0.9856,
-    "share_outsider_triggerable": 0.532,
+    "n_active": 1224,
+    "n_workflows": 4300,
+    "share_explicit_write": 0.9544,
+    "share_has_cron": 0.4584,
+    "share_hosted_runner": 0.9847,
+    "share_outsider_triggerable": 0.5086,
     "share_perms_unspecified": 0.0102,
-    "share_uses_secrets": 0.9875
+    "share_uses_secrets": 0.987
+  },
+  {
+    "group": "opencode",
+    "n_active": 2,
+    "n_workflows": 35,
+    "share_explicit_write": 0.7429,
+    "share_has_cron": 0.9429,
+    "share_hosted_runner": 0.9429,
+    "share_outsider_triggerable": 0.0571,
+    "share_perms_unspecified": 0.0857,
+    "share_uses_secrets": 0.7714
   }
 ]

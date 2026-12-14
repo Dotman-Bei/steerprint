@@ -1,38 +1,38 @@
 {
   "counts": {
     "human": {
-      "episodes": 2214,
-      "repos": 210
+      "episodes": 2813,
+      "repos": 256
     },
     "operator": {
-      "episodes": 2211,
-      "repos": 210
+      "episodes": 2808,
+      "repos": 256
     },
     "third_party": {
-      "episodes": 3,
-      "repos": 1
+      "episodes": 5,
+      "repos": 2
     },
     "unattended": {
-      "episodes": 3453,
-      "repos": 255
+      "episodes": 4310,
+      "repos": 315
     }
   },
   "counts_run_start": {
     "human": {
-      "episodes": 5267,
-      "repos": 302
+      "episodes": 6569,
+      "repos": 367
     },
     "operator": {
-      "episodes": 5170,
-      "repos": 297
+      "episodes": 6470,
+      "repos": 362
     },
     "third_party": {
-      "episodes": 97,
-      "repos": 10
+      "episodes": 99,
+      "repos": 11
     },
     "unattended": {
-      "episodes": 13836,
-      "repos": 524
+      "episodes": 17948,
+      "repos": 640
     }
   },
   "headline": "Unattended vs human-triggered runs; operator vs third party is described only, with no accuracy claim",

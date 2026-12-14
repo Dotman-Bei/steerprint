@@ -1,13 +1,13 @@
 {
   "basis_switch": {
     "operator_vs_third_party": {
-      "n_episodes": 2214,
-      "n_repos": 210,
+      "n_episodes": 2813,
+      "n_repos": 256,
       "status": "insufficient"
     },
     "three_way": {
-      "n_episodes": 5667,
-      "n_repos": 401,
+      "n_episodes": 7123,
+      "n_repos": 477,
       "status": "insufficient"
     }
   },
@@ -19,35 +19,35 @@
       ],
       "rows": {
         "gap_threshold": {
-          "brier": 1.092314,
+          "brier": 0.974491,
           "chance": 0.5,
           "ci": [
-            0.50402,
-            0.660464
+            0.430044,
+            0.635109
           ],
-          "macro_f1": 0.398481,
-          "n_episodes": 2459,
-          "n_repos": 229,
-          "point": 0.583522,
+          "macro_f1": 0.415738,
+          "n_episodes": 3097,
+          "n_repos": 277,
+          "point": 0.535746,
           "recall": {
-            "operator": 0.421076,
-            "third_party": 0.745968
+            "operator": 0.507479,
+            "third_party": 0.564014
           }
         },
         "hgb_T": {
-          "brier": 0.24023,
+          "brier": 0.240424,
           "chance": 0.5,
           "ci": [
-            0.489111,
-            0.567522
+            0.478048,
+            0.525818
           ],
-          "macro_f1": 0.520065,
-          "n_episodes": 2459,
-          "n_repos": 229,
-          "point": 0.518801,
+          "macro_f1": 0.496093,
+          "n_episodes": 3097,
+          "n_repos": 277,
+          "point": 0.497666,
           "recall": {
-            "operator": 0.948892,
-            "third_party": 0.08871
+            "operator": 0.933048,
+            "third_party": 0.062284
           }
         }
       },
@@ -61,37 +61,37 @@
       ],
       "rows": {
         "gap_threshold": {
-          "brier": 0.320365,
+          "brier": 0.319428,
           "chance": 0.333333,
           "ci": [
-            0.54714,
-            0.602227
+            0.551197,
+            0.597815
           ],
-          "macro_f1": 0.564216,
-          "n_episodes": 5912,
-          "n_repos": 418,
-          "point": 0.576522,
+          "macro_f1": 0.564758,
+          "n_episodes": 7407,
+          "n_repos": 495,
+          "point": 0.576799,
           "recall": {
-            "operator": 0.810945,
+            "operator": 0.821581,
             "third_party": 0.0,
-            "unattended": 0.918621
+            "unattended": 0.908817
           }
         },
         "hgb_T": {
-          "brier": 0.235257,
+          "brier": 0.237583,
           "chance": 0.333333,
           "ci": [
-            0.578578,
-            0.635707
+            0.581419,
+            0.629059
           ],
-          "macro_f1": 0.606476,
-          "n_episodes": 5912,
-          "n_repos": 418,
-          "point": 0.607257,
+          "macro_f1": 0.604627,
+          "n_episodes": 7407,
+          "n_repos": 495,
+          "point": 0.604168,
           "recall": {
-            "operator": 0.836273,
-            "third_party": 0.056452,
-            "unattended": 0.929047
+            "operator": 0.825142,
+            "third_party": 0.058824,
+            "unattended": 0.928538
           }
         }
       },

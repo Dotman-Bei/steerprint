@@ -1,6 +1,24 @@
 {
   "claude_code": {
-    "n_episodes": 5617,
+    "brier": 0.212542,
+    "chance": 0.333333,
+    "ci": [
+      0.554226,
+      0.88392
+    ],
+    "macro_f1": 0.576791,
+    "n_episodes": 7054,
+    "n_repos": 475,
+    "point": 0.577753,
+    "recall": {
+      "operator": 0.845464,
+      "third_party": 0.0,
+      "unattended": 0.887793
+    },
+    "status": "ok"
+  },
+  "codex": {
+    "n_episodes": 19,
     "status": "insufficient"
   },
   "opencode": {

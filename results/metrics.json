@@ -6,13 +6,13 @@
       "status": "insufficient"
     },
     "operator_vs_third_party": {
-      "n_episodes": 2214,
-      "n_repos": 210,
+      "n_episodes": 2813,
+      "n_repos": 256,
       "status": "insufficient"
     },
     "three_way": {
-      "n_episodes": 5667,
-      "n_repos": 401,
+      "n_episodes": 7123,
+      "n_repos": 477,
       "status": "insufficient"
     },
     "unattended_vs_human": {
@@ -22,111 +22,111 @@
       ],
       "rows": {
         "gap_threshold": {
-          "brier": 0.236104,
+          "brier": 0.25523,
           "chance": 0.5,
           "ci": [
-            0.824051,
-            0.902933
+            0.828776,
+            0.893149
           ],
-          "macro_f1": 0.873407,
-          "n_episodes": 5667,
-          "n_repos": 401,
-          "point": 0.866581,
+          "macro_f1": 0.864981,
+          "n_episodes": 7123,
+          "n_repos": 477,
+          "point": 0.86121,
           "recall": {
-            "human": 0.796296,
-            "unattended": 0.936866
+            "human": 0.808034,
+            "unattended": 0.914385
           }
         },
         "hgb_T": {
-          "brier": 0.154418,
+          "brier": 0.151174,
           "chance": 0.5,
           "ci": [
-            0.864394,
-            0.927469
+            0.867323,
+            0.922849
           ],
-          "macro_f1": 0.901222,
-          "n_episodes": 5667,
-          "n_repos": 401,
-          "point": 0.899026,
+          "macro_f1": 0.899751,
+          "n_episodes": 7123,
+          "n_repos": 477,
+          "point": 0.897207,
           "recall": {
-            "human": 0.86495,
-            "unattended": 0.933102
+            "human": 0.861002,
+            "unattended": 0.933411
           }
         },
         "hgb_TS": {
-          "brier": 0.15291,
+          "brier": 0.149792,
           "chance": 0.5,
           "ci": [
-            0.865935,
-            0.928559
+            0.870179,
+            0.924668
           ],
-          "macro_f1": 0.902179,
-          "n_episodes": 5667,
-          "n_repos": 401,
-          "point": 0.900074,
+          "macro_f1": 0.901345,
+          "n_episodes": 7123,
+          "n_repos": 477,
+          "point": 0.898668,
           "recall": {
-            "human": 0.866757,
-            "unattended": 0.933391
+            "human": 0.862069,
+            "unattended": 0.935267
           }
         },
         "hgb_TSC": {
-          "brier": 0.148194,
+          "brier": 0.146907,
           "chance": 0.5,
           "ci": [
-            0.8668,
-            0.931707
+            0.867434,
+            0.924704
           ],
-          "macro_f1": 0.905627,
-          "n_episodes": 5667,
-          "n_repos": 401,
-          "point": 0.902403,
+          "macro_f1": 0.901738,
+          "n_episodes": 7123,
+          "n_repos": 477,
+          "point": 0.898329,
           "recall": {
-            "human": 0.863595,
-            "unattended": 0.941211
+            "human": 0.857448,
+            "unattended": 0.939211
           }
         },
         "hgb_TSCR": {
-          "brier": 0.14182,
+          "brier": 0.137914,
           "chance": 0.5,
           "ci": [
-            0.876026,
-            0.936325
+            0.877481,
+            0.930932
           ],
-          "macro_f1": 0.911459,
-          "n_episodes": 5667,
-          "n_repos": 401,
-          "point": 0.90835,
+          "macro_f1": 0.909253,
+          "n_episodes": 7123,
+          "n_repos": 477,
+          "point": 0.905604,
           "recall": {
-            "human": 0.871725,
-            "unattended": 0.944975
+            "human": 0.865268,
+            "unattended": 0.94594
           }
         },
         "lr_T": {
-          "brier": 0.171721,
+          "brier": 0.172753,
           "chance": 0.5,
           "ci": [
-            0.844609,
-            0.917886
+            0.856207,
+            0.91552
           ],
-          "macro_f1": 0.886312,
-          "n_episodes": 5667,
-          "n_repos": 401,
-          "point": 0.8842,
+          "macro_f1": 0.889673,
+          "n_episodes": 7123,
+          "n_repos": 477,
+          "point": 0.887597,
           "recall": {
-            "human": 0.846883,
-            "unattended": 0.921518
+            "human": 0.85176,
+            "unattended": 0.923434
           }
         },
         "majority": {
-          "brier": 0.781366,
+          "brier": 0.789836,
           "chance": 0.5,
           "ci": [
             0.5,
             0.5
           ],
-          "macro_f1": 0.378618,
-          "n_episodes": 5667,
-          "n_repos": 401,
+          "macro_f1": 0.376979,
+          "n_episodes": 7123,
+          "n_repos": 477,
           "point": 0.5,
           "recall": {
             "human": 0.0,
@@ -134,19 +134,19 @@
           }
         },
         "role_lookup": {
-          "brier": 0.261161,
+          "brier": 0.280781,
           "chance": 0.5,
           "ci": [
-            0.804527,
-            0.881139
+            0.799204,
+            0.863627
           ],
-          "macro_f1": 0.856557,
-          "n_episodes": 5667,
-          "n_repos": 401,
-          "point": 0.844307,
+          "macro_f1": 0.845465,
+          "n_episodes": 7123,
+          "n_repos": 477,
+          "point": 0.832811,
           "recall": {
-            "human": 0.729449,
-            "unattended": 0.959166
+            "human": 0.705297,
+            "unattended": 0.960325
           }
         }
       },
@@ -155,7 +155,7 @@
   },
   "run_start": {
     "matched_issue_comment": {
-      "n_episodes": 190,
+      "n_episodes": 191,
       "n_repos": 29,
       "status": "insufficient"
     },
@@ -166,111 +166,111 @@
       ],
       "rows": {
         "gap_threshold": {
-          "brier": 1.02677,
+          "brier": 0.954788,
           "chance": 0.5,
           "ci": [
-            0.398785,
-            0.67628
+            0.452294,
+            0.707293
           ],
-          "macro_f1": 0.346183,
-          "n_episodes": 5267,
-          "n_repos": 302,
-          "point": 0.556406,
+          "macro_f1": 0.361069,
+          "n_episodes": 6569,
+          "n_repos": 367,
+          "point": 0.588561,
           "recall": {
-            "operator": 0.483946,
-            "third_party": 0.628866
+            "operator": 0.520556,
+            "third_party": 0.656566
           }
         },
         "hgb_T": {
-          "brier": 0.041382,
+          "brier": 0.034452,
           "chance": 0.5,
           "ci": [
-            0.497184,
-            0.499311
+            0.497293,
+            0.499451
           ],
-          "macro_f1": 0.49453,
-          "n_episodes": 5267,
-          "n_repos": 302,
-          "point": 0.498356,
+          "macro_f1": 0.495469,
+          "n_episodes": 6569,
+          "n_repos": 367,
+          "point": 0.498532,
           "recall": {
-            "operator": 0.996712,
+            "operator": 0.997063,
             "third_party": 0.0
           }
         },
         "hgb_TS": {
-          "brier": 0.042279,
+          "brier": 0.035612,
           "chance": 0.5,
           "ci": [
-            0.496386,
-            0.499339
+            0.495316,
+            0.499551
           ],
-          "macro_f1": 0.494433,
-          "n_episodes": 5267,
-          "n_repos": 302,
-          "point": 0.498162,
+          "macro_f1": 0.495236,
+          "n_episodes": 6569,
+          "n_repos": 367,
+          "point": 0.498068,
           "recall": {
-            "operator": 0.996325,
+            "operator": 0.996136,
             "third_party": 0.0
           }
         },
         "hgb_TSC": {
-          "brier": 0.041329,
+          "brier": 0.034011,
           "chance": 0.5,
           "ci": [
-            0.497276,
-            0.499301
+            0.497011,
+            0.49923
           ],
-          "macro_f1": 0.49453,
-          "n_episodes": 5267,
-          "n_repos": 302,
-          "point": 0.498356,
+          "macro_f1": 0.495352,
+          "n_episodes": 6569,
+          "n_repos": 367,
+          "point": 0.4983,
           "recall": {
-            "operator": 0.996712,
+            "operator": 0.9966,
             "third_party": 0.0
           }
         },
         "hgb_TSCR": {
-          "brier": 0.019618,
+          "brier": 0.017533,
           "chance": 0.5,
           "ci": [
-            0.611408,
-            0.902844
+            0.65636,
+            0.91984
           ],
-          "macro_f1": 0.746535,
-          "n_episodes": 5267,
-          "n_repos": 302,
-          "point": 0.684503,
+          "macro_f1": 0.784044,
+          "n_episodes": 6569,
+          "n_repos": 367,
+          "point": 0.726268,
           "recall": {
-            "operator": 0.997872,
-            "third_party": 0.371134
+            "operator": 0.997991,
+            "third_party": 0.454545
           }
         },
         "lr_T": {
-          "brier": 0.354264,
+          "brier": 0.321651,
           "chance": 0.5,
           "ci": [
-            0.40192,
-            0.54138
+            0.422509,
+            0.558199
           ],
-          "macro_f1": 0.443117,
-          "n_episodes": 5267,
-          "n_repos": 302,
-          "point": 0.491642,
+          "macro_f1": 0.445557,
+          "n_episodes": 6569,
+          "n_repos": 367,
+          "point": 0.512611,
           "recall": {
-            "operator": 0.75648,
-            "third_party": 0.226804
+            "operator": 0.762597,
+            "third_party": 0.262626
           }
         },
         "majority": {
-          "brier": 0.036833,
+          "brier": 0.030142,
           "chance": 0.5,
           "ci": [
             0.5,
             0.5
           ],
-          "macro_f1": 0.495353,
-          "n_episodes": 5267,
-          "n_repos": 302,
+          "macro_f1": 0.496204,
+          "n_episodes": 6569,
+          "n_repos": 367,
           "point": 0.5,
           "recall": {
             "operator": 1.0,
@@ -278,19 +278,19 @@
           }
         },
         "role_lookup": {
-          "brier": 0.1648,
+          "brier": 0.178414,
           "chance": 0.5,
           "ci": [
-            0.88292,
-            0.967558
+            0.887231,
+            0.964033
           ],
-          "macro_f1": 0.628112,
-          "n_episodes": 5267,
-          "n_repos": 302,
-          "point": 0.937795,
+          "macro_f1": 0.598721,
+          "n_episodes": 6569,
+          "n_repos": 367,
+          "point": 0.934821,
           "recall": {
-            "operator": 0.916828,
-            "third_party": 0.958763
+            "operator": 0.910046,
+            "third_party": 0.959596
           }
         }
       },
@@ -304,117 +304,117 @@
       ],
       "rows": {
         "gap_threshold": {
-          "brier": 0.237136,
+          "brier": 0.24432,
           "chance": 0.333333,
           "ci": [
-            0.554655,
-            0.589873
+            0.546226,
+            0.584875
           ],
-          "macro_f1": 0.569159,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.573245,
+          "macro_f1": 0.563619,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.56603,
           "recall": {
-            "operator": 0.802708,
+            "operator": 0.780216,
             "third_party": 0.0,
-            "unattended": 0.917028
+            "unattended": 0.917874
           }
         },
         "hgb_T": {
-          "brier": 0.102497,
+          "brier": 0.11607,
           "chance": 0.333333,
           "ci": [
-            0.603122,
-            0.628853
+            0.589,
+            0.621978
           ],
-          "macro_f1": 0.614338,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.616742,
+          "macro_f1": 0.605977,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.60715,
           "recall": {
-            "operator": 0.89323,
+            "operator": 0.869088,
             "third_party": 0.0,
-            "unattended": 0.956996
+            "unattended": 0.952362
           }
         },
         "hgb_TS": {
-          "brier": 0.102462,
+          "brier": 0.115357,
           "chance": 0.333333,
           "ci": [
-            0.604091,
-            0.629739
+            0.589644,
+            0.622395
           ],
-          "macro_f1": 0.614834,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.617104,
+          "macro_f1": 0.60749,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.607755,
           "recall": {
-            "operator": 0.89323,
+            "operator": 0.868006,
             "third_party": 0.0,
-            "unattended": 0.95808
+            "unattended": 0.95526
           }
         },
         "hgb_TSC": {
-          "brier": 0.093383,
+          "brier": 0.102817,
           "chance": 0.333333,
           "ci": [
-            0.613268,
-            0.723669
+            0.594917,
+            0.628134
           ],
-          "macro_f1": 0.65543,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.653484,
+          "macro_f1": 0.613293,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.613074,
           "recall": {
-            "operator": 0.894004,
-            "third_party": 0.103093,
-            "unattended": 0.963356
+            "operator": 0.878671,
+            "third_party": 0.0,
+            "unattended": 0.960553
           }
         },
         "hgb_TSCR": {
-          "brier": 0.084165,
+          "brier": 0.089274,
           "chance": 0.333333,
           "ci": [
-            0.66284,
-            0.880509
+            0.692444,
+            0.877869
           ],
-          "macro_f1": 0.758637,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.726553,
+          "macro_f1": 0.793075,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.752674,
           "recall": {
-            "operator": 0.904062,
-            "third_party": 0.309278,
-            "unattended": 0.96632
+            "operator": 0.884235,
+            "third_party": 0.40404,
+            "unattended": 0.969746
           }
         },
         "lr_T": {
-          "brier": 0.19605,
+          "brier": 0.210881,
           "chance": 0.333333,
           "ci": [
-            0.54487,
-            0.646437
+            0.559219,
+            0.675124
           ],
-          "macro_f1": 0.579357,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.615657,
+          "macro_f1": 0.572818,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.633652,
           "recall": {
-            "operator": 0.688008,
-            "third_party": 0.216495,
-            "unattended": 0.942469
+            "operator": 0.671097,
+            "third_party": 0.292929,
+            "unattended": 0.936929
           }
         },
         "majority": {
-          "brier": 0.551432,
+          "brier": 0.535873,
           "chance": 0.333333,
           "ci": [
             0.333333,
             0.333333
           ],
-          "macro_f1": 0.280033,
-          "n_episodes": 19103,
-          "n_repos": 700,
+          "macro_f1": 0.281769,
+          "n_episodes": 24517,
+          "n_repos": 826,
           "point": 0.333333,
           "recall": {
             "operator": 0.0,
@@ -423,20 +423,20 @@
           }
         },
         "role_lookup": {
-          "brier": 0.23232,
+          "brier": 0.246523,
           "chance": 0.333333,
           "ci": [
-            0.649182,
-            0.869463
+            0.639802,
+            0.855891
           ],
-          "macro_f1": 0.74409,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.804111,
+          "macro_f1": 0.710418,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.790868,
           "recall": {
-            "operator": 0.611992,
-            "third_party": 0.814433,
-            "unattended": 0.985906
+            "operator": 0.58068,
+            "third_party": 0.808081,
+            "unattended": 0.983842
           }
         }
       },
@@ -449,111 +449,111 @@
       ],
       "rows": {
         "gap_threshold": {
-          "brier": 0.243941,
+          "brier": 0.246278,
           "chance": 0.5,
           "ci": [
-            0.827345,
-            0.881287
+            0.819102,
+            0.875682
           ],
-          "macro_f1": 0.849755,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.855595,
+          "macro_f1": 0.84478,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.848674,
           "recall": {
-            "human": 0.805582,
-            "unattended": 0.905609
+            "human": 0.787943,
+            "unattended": 0.909405
           }
         },
         "hgb_T": {
-          "brier": 0.083659,
+          "brier": 0.099422,
           "chance": 0.5,
           "ci": [
-            0.907044,
-            0.947543
+            0.885245,
+            0.936849
           ],
-          "macro_f1": 0.931484,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.928823,
+          "macro_f1": 0.918135,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.913483,
           "recall": {
-            "human": 0.891399,
-            "unattended": 0.966247
+            "human": 0.863906,
+            "unattended": 0.96306
           }
         },
         "hgb_TS": {
-          "brier": 0.085073,
+          "brier": 0.099949,
           "chance": 0.5,
           "ci": [
-            0.905108,
-            0.946923
+            0.885055,
+            0.936757
           ],
-          "macro_f1": 0.930408,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.927223,
+          "macro_f1": 0.917925,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.913275,
           "recall": {
-            "human": 0.887982,
-            "unattended": 0.966464
+            "human": 0.863602,
+            "unattended": 0.962949
           }
         },
         "hgb_TSC": {
-          "brier": 0.072412,
+          "brier": 0.088857,
           "chance": 0.5,
           "ci": [
-            0.916796,
-            0.957821
+            0.893251,
+            0.946318
           ],
-          "macro_f1": 0.942543,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.938178,
+          "macro_f1": 0.928394,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.922453,
           "recall": {
-            "human": 0.901652,
-            "unattended": 0.974704
+            "human": 0.874715,
+            "unattended": 0.970192
           }
         },
         "hgb_TSCR": {
-          "brier": 0.071763,
+          "brier": 0.087116,
           "chance": 0.5,
           "ci": [
-            0.917818,
-            0.958253
+            0.894905,
+            0.946649
           ],
-          "macro_f1": 0.942404,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.938974,
+          "macro_f1": 0.92999,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.923489,
           "recall": {
-            "human": 0.90469,
-            "unattended": 0.973258
+            "human": 0.875171,
+            "unattended": 0.971807
           }
         },
         "lr_T": {
-          "brier": 0.121057,
+          "brier": 0.135648,
           "chance": 0.5,
           "ci": [
-            0.884577,
-            0.932341
+            0.871213,
+            0.92328
           ],
-          "macro_f1": 0.908851,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.909188,
+          "macro_f1": 0.897352,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.899271,
           "recall": {
-            "human": 0.869185,
-            "unattended": 0.949191
+            "human": 0.856599,
+            "unattended": 0.941943
           }
         },
         "majority": {
-          "brier": 0.551432,
+          "brier": 0.535873,
           "chance": 0.5,
           "ci": [
             0.5,
             0.5
           ],
-          "macro_f1": 0.420049,
-          "n_episodes": 19103,
-          "n_repos": 700,
+          "macro_f1": 0.422654,
+          "n_episodes": 24517,
+          "n_repos": 826,
           "point": 0.5,
           "recall": {
             "human": 0.0,
@@ -561,19 +561,19 @@
           }
         },
         "role_lookup": {
-          "brier": 0.228341,
+          "brier": 0.242118,
           "chance": 0.5,
           "ci": [
-            0.778005,
-            0.828728
+            0.762368,
+            0.814213
           ],
-          "macro_f1": 0.838259,
-          "n_episodes": 19103,
-          "n_repos": 700,
-          "point": 0.804421,
+          "macro_f1": 0.823191,
+          "n_episodes": 24517,
+          "n_repos": 826,
+          "point": 0.788085,
           "recall": {
-            "human": 0.622935,
-            "unattended": 0.985906
+            "human": 0.592328,
+            "unattended": 0.983842
           }
         }
       },
