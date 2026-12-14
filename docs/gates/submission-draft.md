@@ -49,7 +49,7 @@ Abstract word count: 246 (`steerprint check-final` counter).
 
 Exported from Apart's official Google Docs template (spec section 8.1), not the HTML draft.
 
-TBD-post-build: path and size of report/final/steerprint-report.pdf
+report/final/steerprint-report.pdf, 318,411 bytes (0.3 MB), 9 pages, commit 9dd6323. check-final: only the title-footnote false positive (see the ledger).
 
 ### Interest in publishing
 
