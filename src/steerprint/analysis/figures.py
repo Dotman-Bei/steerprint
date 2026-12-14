@@ -182,6 +182,7 @@ def _fig4(results: dict[str, Any], out_dir: Path) -> Path:
         ax.axhline(ev["cost"]["chance"], color=COLORS["human"], linestyle="--", linewidth=1, label="chance")
         ax.set_xscale("symlog", linthresh=2)
         ax.set_xticks(xs, [str(x) for x in xs], fontsize=8)
+        ax.set_xlim(-0.3, max(xs) * 1.1)
         ax.set_ylim(0, 1)
         ax.set_xlabel("E1: random delay up to D minutes added to every agent action")
         task = ev.get("task", "three_way")
