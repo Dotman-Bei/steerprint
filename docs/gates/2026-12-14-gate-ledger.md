@@ -29,7 +29,7 @@ there is no separate Redberry entry on the sprint page. Check the form for an op
 | 3 | Drive: upload `dist/upload` (7 files, each under 10 MB; replaces `dist/drive` per the user) into a new folder "Steerprint" | A (user authorised) | closing | claude-in-chrome to open drive.google.com and check the result | none | upload stays private until gate 4 | done 08:37 |
 | 4 | Drive sharing: "anyone with the link can view" | A | closing | claude-in-chrome (Share dialog) | User's explicit yes first | makes the bundle (pseudonymised release, code zip, card) link-readable; the verification packet is not in the bundle | done 09:02 (user's yes) |
 | 5 | Form fill from `docs/gates/submission-draft.md`, every TBD resolved from `results/`; Tracks 1 + 3 + dataset bounty; image = Figure 1 (two agents); attach the card, never the verification packet | A | closing | claude-in-chrome; check the signed-in Apart identity before filling | User reviews every field | filling only; nothing is submitted | done 09:16 (filled, not submitted) |
-| 6 | Form submit | C | closing | claude-in-chrome | **User says "submit"** | irreversible first version; updates go through the private link | pending |
+| 6 | Form submit | C | closing | claude-in-chrome | **User says "submit"** | irreversible first version; updates go through the private link | done 10:08 (user said submit) |
 | 7 | Confidential email to sprints@apartresearch.com, subject starting "CONFIDENTIAL", attaching `data/private/verification_packet.md` | A | closing | Gmail connector: draft first, then send | **User says "send"** after reading the draft | sends private case URLs to the organisers only; the recipient comes from the user's instruction and the sprint page | done 09:00 (user said send) |
 
 Recommended order: 0 then 1 then 2 (report first: it is the slowest step and the form needs the PDF); 3 runs
@@ -92,3 +92,13 @@ while you read the doc; 7 can go any time; 4, 5 and 6 last. Target first submiss
   Scholar blank; code = Drive folder link; image = results/figures/fig1_timeline.png; additional material = card Drive link
   (never the verification packet); team Steerprint; location Ibadan, Nigeria; member 1 name and email as the user gave them.
   Waiting for the user's "submit".
+- 10:08 gate 6: submitted (user: "submit"; Discord left as "heisbei_" on the user's answer "Keep it, then submit"). A first click
+  hit the terms line after the dialog's layout shifted and sent nothing (dialog still open, no request, no error, no email), so the
+  button was pressed once more; the page showed "Uploading PDF report... 100%", then "Project submitted"
+  (apartresearch.com/success-submission?sprint=agent-attribution-2026). Apart's confirmation email arrived 10:08:46 WAT
+  (subject: the exact title + "successfully submitted"); it holds no private link. Per the success page the private link comes
+  in a separate email, "usually within minutes and at most a few hours"; inbox and spam checked at 10:10: not there yet.
+  Updates before the deadline: resubmit with the exact same title and every field filled, through the newest email's link.
+- Gate 7 rechecked: the verification email is in Sent with its attachment (message 1a27391323ed71b0); no resend needed.
+- Success page note: "Do not publish your project or its code anywhere until the infohazard review is finished." The Drive
+  folder is set to anyone-with-the-link (needed so judges can open the code link); it is not published or listed anywhere.
