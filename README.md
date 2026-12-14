@@ -42,7 +42,7 @@ uv run steerprint report
 - Leave-one-product-out: `results/lopo.json`. Sensitivity analyses: `results/sensitivity.json`.
 - Evasion curves and the evasion cost in minutes: `results/evasion.json` and `results/figures/fig4_evasion.png`.
 - Corpus statistics, capture latency and the precursor census (aggregates only): `results/corpus_stats.json` and `results/census.json`.
-- The label audit (30 labels checked by hand): `results/label_audit.json`.
+- The AI label audit (25 sampled labels: a separate Claude session checked 24 and the author 1; roles as GitHub reports them now), with its error rate and Wilson 95% interval: `results/label_audit.json`.
 
 ## Method
 

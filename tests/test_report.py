@@ -77,3 +77,15 @@ def test_results_say_when_the_hgb_and_gap_intervals_overlap(tmp_path):
     (folder / "metrics.json").write_text(json.dumps(metrics), encoding="utf-8")
     assert overlap not in _render(folder)
 
+
+def test_audit_is_described_as_an_ai_label_audit_from_results_fields(tmp_path):
+    write_fake_results(tmp_path / "results", "C", audit=True)
+    md = _render(tmp_path / "results")
+    assert "The AI label audit found 2 wrong labels among 29 decided cases (1 unclear)" in md
+    assert "a separate Claude session checked 29 and the author 1; the session traced 4 roles through the run's head commit" in md
+    assert "Roles were read as GitHub reports them now" in md
+    assert "hand audit" not in md.lower() and "manual audit" not in md.lower() and "by hand" not in md.lower()
+    card = render_template(Path("card/card.md.j2"), build_context(load_results(tmp_path / "results"), "figs"))
+    assert "An AI label audit of 30 labels (29 checked by a separate Claude session, 1 by the author" in card
+    assert "hand audit" not in card.lower()
+

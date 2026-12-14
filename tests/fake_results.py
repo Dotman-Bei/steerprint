@@ -138,7 +138,7 @@ def results_payload(tier: str = "A", audit: bool = True, all_ok: bool = True) ->
     if audit:
         out["label_audit.json"] = {
             "n_checked": 30, "n_correct": 27, "n_wrong": 2, "n_unclear": 1, "error_rate": 2 / 29,
-            "error_ci": [0.019, 0.22],
+            "error_ci": [0.019, 0.22], "n_ai_checked": 29, "n_head_commit_traced": 4,
             "per_class": {c: {"n_checked": 10, "n_correct": 9, "n_wrong": 1, "n_unclear": 0, "error_rate": 0.1,
                               "error_ci": [0.018, 0.40]} for c in ("unattended", "operator", "third_party")},
         }

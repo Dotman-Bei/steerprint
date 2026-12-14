@@ -16,7 +16,7 @@
 
 **Failure modes.** Added random delay hides a schedule{% if ev_cross is not none %} (about {{ ev_cross | minutes }} in our test){% endif %}, and acting just after real human events mimics a human trigger. The label is who triggered a run, not who shaped its content. Public author roles can misfile private organisation members. Thin classes widen the intervals, which are always reported.
 
-**Maturity.** Research prototype, tested on one platform (GitHub Actions coding agents) over one month of data, with repo-grouped cross-validation and repo-bootstrap intervals{% if ev_ok %}, plus an offline evasion study{% endif %}.{% if audit %} A hand audit of {{ audit.n_checked | int }} labels found an error rate of {{ audit.error_rate | pct(1) }}.{% endif %}
+**Maturity.** Research prototype, tested on one platform (GitHub Actions coding agents) over one month of data, with repo-grouped cross-validation and repo-bootstrap intervals{% if ev_ok %}, plus an offline evasion study{% endif %}.{% if audit %} {{ "An AI" if audit.n_ai_checked else "A" }} label audit of {{ audit.n_checked | int }} labels{% if audit.n_ai_checked %} ({{ audit.n_ai_checked | int }} checked by a separate Claude session, {{ (audit.n_checked - audit.n_ai_checked) | int }} by the author; roles as GitHub reports them now){% endif %} found an error rate of {{ audit.error_rate | pct(1) }} (Wilson 95% interval {{ audit.error_ci | ci }}).{% endif %}
 
 **Running it next month.** `uv run steerprint collect --loop` keeps the corpus growing on a normal GitHub login within the 5,000 requests-per-hour budget; `release`, then `analyze`, rebuild every number. No LLM, GPU or paid key is involved.
 

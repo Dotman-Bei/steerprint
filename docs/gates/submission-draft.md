@@ -113,7 +113,7 @@ The user fills these in (personal details are not kept in the repo).
 - Headline timing is the agent's first public output, not run start; run-start results are labelled
   a platform-log upper bound.
 
-TBD-post-build: label-audit error rate with its Wilson 95% interval (results/label_audit.json, checked by the user on Monday morning)
+TBD-post-build: label-audit error rate with its Wilson 95% interval (results/label_audit.json). Call it an AI label audit, never a manual one: of 25 sampled labels a separate Claude session checked 24 (22 correct, 2 unclear, 4 roles traced through the run's head commit) and the user checked 1 (correct), 23 correct, 0 wrong and 2 unclear in all; roles were read as GitHub reports them now.
 TBD-post-build: corpus size line (repos, agents, executed runs, released episodes per class at the 00:00Z cutoff, from results/corpus_stats.json)
 TBD-post-build: claim tier reached (A, B, C or D, from results/claim.json) and the matching headline wording
 

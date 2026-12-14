@@ -1,4 +1,4 @@
-"""Label audit (spec 6.5): a seeded sample for the user to check by hand, and its error rate."""
+"""Label audit (spec 6.5): a seeded sample to check against the public run pages, and its error rate."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
 
 
 def _read(path: Path) -> list[dict[str, str]]:
-    with path.open(encoding="utf-8", newline="") as fh:
+    with path.open(encoding="utf-8-sig", newline="") as fh:
         return list(csv.DictReader(fh))
 
 
@@ -64,4 +64,9 @@ def score(path: Path) -> dict[str, Any]:
     rows = _read(path)
     res = _summary(rows)
     res["per_class"] = {cls: _summary([r for r in rows if r["steering_mode"] == cls]) for cls in HEADLINE_CLASSES}
+    checked = [r for r in rows if (r.get("verdict") or "").strip().lower() in VERDICTS]
+    notes = [((r.get("verdict") or "").strip().lower(), (r.get("note") or "").strip().lower()) for r in checked]
+    # Who checked each row is recorded in its note: rows a Claude session checked start "AI-checked".
+    res["n_ai_checked"] = sum(n.startswith("ai-checked") for _, n in notes)
+    res["n_head_commit_traced"] = sum(v in ("correct", "wrong") and "head commit" in n for v, n in notes)
     return res

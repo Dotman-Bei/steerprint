@@ -50,6 +50,26 @@ def test_sample_then_score(tmp_path):
     assert "e_" not in json.dumps(res) and "github.com" not in json.dumps(res)
 
 
+
+def test_score_counts_ai_checked_rows_and_head_commit_traces(tmp_path):
+    path = tmp_path / "label_audit.csv"
+    write_sample(CASES, path, n=30, force=False)
+    with path.open(encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    notes = ["AI-checked: role traced through the run's head commit"] * 3 + ["AI-checked: badge matches"] * 20
+    notes += ["AI-checked: traced through the head commit, still ambiguous", "own check"]
+    verdicts = ["correct"] * 23 + ["unclear", "correct"]
+    for row, v, n in zip(rows, verdicts, notes):
+        row["verdict"], row["note"] = v, n
+    with path.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=AUDIT_COLUMNS)
+        w.writeheader()
+        w.writerows(rows)
+    res = score(path)
+    assert (res["n_checked"], res["n_correct"], res["n_unclear"]) == (25, 24, 1)
+    assert res["n_ai_checked"] == 24 and res["n_head_commit_traced"] == 3
+    assert "badge matches" not in json.dumps(res) and "still ambiguous" not in json.dumps(res)
+
 def test_commands(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("STEERPRINT_HOME", str(tmp_path))
     private = tmp_path / "data" / "private"
