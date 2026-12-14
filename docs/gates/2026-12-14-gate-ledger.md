@@ -102,3 +102,10 @@ while you read the doc; 7 can go any time; 4, 5 and 6 last. Target first submiss
 - Gate 7 rechecked: the verification email is in Sent with its attachment (message 1a27391323ed71b0); no resend needed.
 - Success page note: "Do not publish your project or its code anywhere until the infohazard review is finished." The Drive
   folder is set to anyone-with-the-link (needed so judges can open the code link); it is not published or listed anywhere.
+- 11:16 gate 6 update (user: "submit"): through the newest private link (sprints@apartresearch.com, 10:14 WAT) the portal opened
+  already signed in on this browser (a sign-in code had been requested at 10:17 WAT; I did not enter any code). The portal edits in
+  place ("Save changes"), not a fresh form. Added Presentation recording = Drive file steerprint-demo.mp4 (opens logged out, 200);
+  every other field unchanged and read back first (same title, 246-word abstract, PDF kept, Tracks 1 + 3, code folder, card link,
+  team, location, member, Discord). The portal edit form has no image or Google Scholar field. Saved once: page said "Saved. Your
+  whole team has been emailed."; the submission page now lists a Presentation recording link; Apart's "Your submission was
+  changed" email arrived 11:16:13 WAT. Status: Under review.
