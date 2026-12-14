@@ -28,7 +28,7 @@ there is no separate Redberry entry on the sprint page. Check the form for an op
 | 2 | PDF export to `report/final/steerprint-report.pdf`, `uv run steerprint check-final`, commit only that file and push | A | closing | claude-in-chrome (File > Download > PDF), Bash, git | none (download pre-authorized by the user) | private repo; one file committed | done 09:12 (commit 9dd6323) |
 | 3 | Drive: upload `dist/upload` (7 files, each under 10 MB; replaces `dist/drive` per the user) into a new folder "Steerprint" | A (user authorised) | closing | claude-in-chrome to open drive.google.com and check the result | none | upload stays private until gate 4 | done 08:37 |
 | 4 | Drive sharing: "anyone with the link can view" | A | closing | claude-in-chrome (Share dialog) | User's explicit yes first | makes the bundle (pseudonymised release, code zip, card) link-readable; the verification packet is not in the bundle | done 09:02 (user's yes) |
-| 5 | Form fill from `docs/gates/submission-draft.md`, every TBD resolved from `results/`; Tracks 1 + 3 + dataset bounty; image = Figure 1 (two agents); attach the card, never the verification packet | A | closing | claude-in-chrome; check the signed-in Apart identity before filling | User reviews every field | filling only; nothing is submitted | pending (after 1-4) |
+| 5 | Form fill from `docs/gates/submission-draft.md`, every TBD resolved from `results/`; Tracks 1 + 3 + dataset bounty; image = Figure 1 (two agents); attach the card, never the verification packet | A | closing | claude-in-chrome; check the signed-in Apart identity before filling | User reviews every field | filling only; nothing is submitted | done 09:16 (filled, not submitted) |
 | 6 | Form submit | C | closing | claude-in-chrome | **User says "submit"** | irreversible first version; updates go through the private link | pending |
 | 7 | Confidential email to sprints@apartresearch.com, subject starting "CONFIDENTIAL", attaching `data/private/verification_packet.md` | A | closing | Gmail connector: draft first, then send | **User says "send"** after reading the draft | sends private case URLs to the organisers only; the recipient comes from the user's instruction and the sprint page | done 09:00 (user said send) |
 
@@ -86,3 +86,9 @@ while you read the doc; 7 can go any time; 4, 5 and 6 last. Target first submiss
   the Abstract heading to the Introduction heading, and the title footnote ("1 Research conducted at the Rogue AI: Early Warning &
   Attribution Hackathon, December 2026", 13 words) falls in between at the foot of page 1. The abstract itself is 246 words. With only
   that footnote line removed, every final check passes. The user accepted this (option 1); the checker was not changed.
+- 09:16 gate 5: form filled in the user's Chrome, NOT submitted. The site has no sign-in; the form identifies the team by the member
+  email, which matches the sprint registration. Fields read back from the page: title = the PDF's exact title; summary = the report
+  abstract (246 words); PDF = report/final/steerprint-report.pdf; publishing = Yes; Tracks 1 and 3; recording, slides, Discord,
+  Scholar blank; code = Drive folder link; image = results/figures/fig1_timeline.png; additional material = card Drive link
+  (never the verification packet); team Steerprint; location Ibadan, Nigeria; member 1 name and email as the user gave them.
+  Waiting for the user's "submit".
