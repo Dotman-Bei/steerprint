@@ -1,0 +1,48 @@
+{
+  "n_checked": 25,
+  "n_correct": 23,
+  "n_wrong": 0,
+  "n_unclear": 2,
+  "error_rate": 0.0,
+  "error_ci": [
+    0.0,
+    0.14311662038507353
+  ],
+  "per_class": {
+    "unattended": {
+      "n_checked": 10,
+      "n_correct": 10,
+      "n_wrong": 0,
+      "n_unclear": 0,
+      "error_rate": 0.0,
+      "error_ci": [
+        0.0,
+        0.2775328030260577
+      ]
+    },
+    "operator": {
+      "n_checked": 10,
+      "n_correct": 9,
+      "n_wrong": 0,
+      "n_unclear": 1,
+      "error_rate": 0.0,
+      "error_ci": [
+        0.0,
+        0.299145051727044
+      ]
+    },
+    "third_party": {
+      "n_checked": 5,
+      "n_correct": 4,
+      "n_wrong": 0,
+      "n_unclear": 1,
+      "error_rate": 0.0,
+      "error_ci": [
+        0.0,
+        0.4898908403969213
+      ]
+    }
+  },
+  "n_ai_checked": 24,
+  "n_head_commit_traced": 4
+}
