@@ -73,7 +73,7 @@ One Drive folder holds the code zip (from `git archive HEAD`, never containing `
 `data/raw`), `data/release`, the one-page card PDF and the README, assembled by
 `steerprint bundle --out dist/drive`. The user uploads it; the Drive connector is not authorized.
 
-Drive folder "Steerprint" (7 files from `dist/upload`: three data zips, code zip, card PDF, README, HOW-TO-RUN.txt): https://drive.google.com/drive/folders/1Iy_JXvDEbo_ZAUuuIO03EHgAuACySH4l (link view pending the user's yes).
+Drive folder "Steerprint" (7 files from `dist/upload`: three data zips, code zip, card PDF, README, HOW-TO-RUN.txt): https://drive.google.com/drive/folders/1Iy_JXvDEbo_ZAUuuIO03EHgAuACySH4l (anyone with the link can view, set 09:02).
 
 ### Slides
 
@@ -93,7 +93,8 @@ say "Additional material" is private, and submissions can be published. The user
 packet (`data/private/verification_packet.md`) to sprints@apartresearch.com, marked confidential;
 the report says it was sent there and is not for publication.
 
-Card: `steerprint-card.pdf` (= card/build/card.pdf, final freeze run). The form's Additional material is a URL field, so the card goes in as its Drive link.
+Card: `steerprint-card.pdf` (= card/build/card.pdf, final freeze run). The form's Additional material is a URL field, so the card goes in as its Drive link:
+https://drive.google.com/file/d/1n3ZtlJf9IyiR8ZyxcPSCZqUDp2hPplQB/view
 
 ### Team name
 
