@@ -13,7 +13,7 @@ def test_canary_is_exact():
 
 def test_constants_match_spec():
     assert config.WINDOW_START == "2026-11-13T00:00:00Z"
-    assert config.FINAL_CUTOFF == "2026-12-14T04:00:00Z"
+    assert config.FINAL_CUTOFF == "2026-12-14T00:00:00Z"
     assert config.HEADLINE_TIME_BASIS == "first_output"
     assert config.HEADLINE_CLASSES == ("unattended", "operator", "third_party")
     assert (config.MIN_REPOS, config.MIN_EPISODES) == (25, 150)

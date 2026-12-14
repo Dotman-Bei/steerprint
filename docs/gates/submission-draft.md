@@ -114,7 +114,7 @@ The user fills these in (personal details are not kept in the repo).
   a platform-log upper bound.
 
 TBD-post-build: label-audit error rate with its Wilson 95% interval (results/label_audit.json, checked by the user on Monday morning)
-TBD-post-build: corpus size line (repos, agents, executed runs, released episodes per class at the 04:00Z cutoff, from results/corpus_stats.json)
+TBD-post-build: corpus size line (repos, agents, executed runs, released episodes per class at the 00:00Z cutoff, from results/corpus_stats.json)
 TBD-post-build: claim tier reached (A, B, C or D, from results/claim.json) and the matching headline wording
 
 ## Steps on submission day (campaign gates, not manifest tasks)

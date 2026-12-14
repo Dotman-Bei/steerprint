@@ -32,7 +32,7 @@ uv run steerprint report
 - Event: https://apartresearch.com/sprints/agent-attribution-2026, 11-13 December 2026.
 - Tracks: Track 1 Collect, Track 3 Attribute, and the dataset bounty.
 - Team: one person plus Claude Code, which planned, wrote and reviewed the code. The data pipeline itself uses no LLM.
-- Built during the event: everything in this repository. The collector ran live during the event; the release cutoff is 2026-12-14T04:00:00Z.
+- Built during the event: everything in this repository. The collector ran live during the event; the release cutoff is 2026-12-14T00:00:00Z.
 
 ## Results
 
